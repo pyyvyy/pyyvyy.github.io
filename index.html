@@ -150,7 +150,6 @@
             will-change: transform;
         }
 
-        /* Segments du compte-tours TFT */
         .rpm-seg {
             transition: fill 0.09s ease, opacity 0.09s ease, filter 0.09s ease;
         }
@@ -395,15 +394,9 @@
 
             <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 w-full relative z-10 space-y-3 sm:space-y-4">
 
-                <!-- En-tête au-dessus du combiné TFT -->
+                <!-- En-tête épuré au-dessus du combiné TFT -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 opacity-0 animate-fade-up" style="animation-delay: 0.15s;">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-aprilia-charcoal/90 border border-aprilia-red/40 mb-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_20px_rgba(0,0,0,0.75)]">
-                            <span class="w-2 h-2 rounded-full bg-aprilia-red shadow-[0_0_8px_#E10600] animate-pulse"></span>
-                            <span class="font-racing italic text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-zinc-200">
-                                APRILIA RACING // <span class="text-aprilia-red">COMBINÉ TFT 5"</span>
-                            </span>
-                        </div>
                         <h1 class="font-racing italic font-bold uppercase tracking-tight leading-[0.96] text-xl xs:text-2xl sm:text-4xl lg:text-5xl text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.9)]">
                             <span class="text-zinc-500">//</span>
                             <span class="bg-gradient-to-r from-white via-zinc-100 to-aprilia-red bg-clip-text text-transparent pr-1.5">APRILIA RS 457</span>
@@ -437,14 +430,12 @@
 
                     <!-- Bandeau Supérieur du Boîtier : Témoins Lumineux Réels + Shift-Light -->
                     <div class="flex items-center justify-between gap-2 px-2 sm:px-5 pb-2 sm:pb-3">
-                        <!-- Témoins gauche (Clignotant, ABS, TC) -->
                         <div class="flex items-center gap-2 sm:gap-3.5">
                             <span class="text-emerald-400/25 text-xs sm:text-sm font-bold leading-none select-none" title="Clignotant gauche">◀</span>
                             <span class="px-1.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/25 font-mono text-[8px] sm:text-[9px] text-amber-300/70 tracking-wider">ABS</span>
                             <span class="hidden xs:inline-block px-1.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/25 font-mono text-[8px] sm:text-[9px] text-amber-300/70 tracking-wider">ATC</span>
                         </div>
 
-                        <!-- Rampe Shift-Lights centrale intégrée à la casquette -->
                         <div id="tft-shift-lights" class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-black/90 border border-white/10 shadow-inner" aria-label="Rampe Shift-Lights">
                             <span class="shift-led w-2 h-1.5 sm:w-3.5 sm:h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] transition-all duration-100"></span>
                             <span class="shift-led w-2 h-1.5 sm:w-3.5 sm:h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] transition-all duration-100"></span>
@@ -453,7 +444,6 @@
                             <span class="shift-led w-2.5 h-1.5 sm:w-4 sm:h-1.5 rounded-full bg-aprilia-red shadow-[0_0_12px_#E10600] transition-all duration-100"></span>
                         </div>
 
-                        <!-- Témoins droite (Phares, Neutre, Clignotant) -->
                         <div class="flex items-center gap-2 sm:gap-3.5">
                             <span class="hidden xs:inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-bold shadow-[0_0_8px_rgba(56,189,248,0.45)]" title="Feux de route">≡</span>
                             <span id="bezel-neutral-led" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-[9px] font-bold text-emerald-400/40 transition-all" title="Point mort">N</span>
@@ -462,62 +452,54 @@
                     </div>
 
                     <!-- ==================== DALLE ÉCRAN TFT 5" (FORMAT RECTANGULAIRE RS 457) ==================== -->
-                    <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-[12px] sm:rounded-[16px] rs457-tft-screen overflow-hidden">
-                        <!-- Couche optique TFT : grille LCD + reflet vitré discret -->
+                    <div class="relative w-full aspect-[4/3] xs:aspect-[16/11] sm:aspect-[16/9] rounded-[12px] sm:rounded-[16px] rs457-tft-screen overflow-hidden">
                         <div id="tft-backlight-tint" class="absolute inset-0 bg-gradient-to-br from-aprilia-red/[0.06] via-transparent to-transparent pointer-events-none transition-colors duration-500"></div>
                         <div id="tft-glare-layer" class="absolute inset-0 tft-glass-glare pointer-events-none"></div>
                         <div class="absolute inset-0 tft-pixel-grid pointer-events-none"></div>
 
-                        <!-- Contenu vectoriel & numérique haute précision du combiné TFT -->
                         <div class="relative z-10 w-full h-full flex flex-col justify-between p-2.5 sm:p-4 lg:p-5 select-none">
 
-                            <!-- 1. PARTIE SUPÉRIEURE : COMPTE-TOURS COURBE-HORIZONTAL "CROSSE" APRILIA RS 457 -->
+                            <!-- 1. PARTIE SUPÉRIEURE : COMPTE-TOURS COURBE-HORIZONTAL APRILIA RS 457 -->
                             <div class="relative w-full">
-                                <svg id="rs457-tach-svg" class="w-full h-auto block overflow-visible" viewBox="0 0 680 128" aria-label="Compte-tours Aprilia RS 457">
-                                    <!-- Ligne de contour de rail du compte-tours -->
-                                    <path d="M 30 116 C 36 58, 72 24, 146 22 L 650 22"
+                                <svg id="rs457-tach-svg" class="w-full h-auto block overflow-visible" viewBox="0 0 680 120" aria-label="Compte-tours Aprilia RS 457">
+                                    <path d="M 30 112 C 36 56, 72 24, 146 22 L 650 22"
                                           fill="none"
                                           stroke="rgba(255,255,255,0.08)"
                                           stroke-width="26"
                                           stroke-linecap="butt" />
 
-                                    <!-- Groupe de segments générés en JS pour une précision segment-par-segment -->
                                     <g id="tft-rpm-segments-group"></g>
 
-                                    <!-- Zone rouge soulignée sous 10-12 -->
                                     <line x1="528" y1="40" x2="652" y2="40" stroke="#E10600" stroke-width="2.5" stroke-opacity="0.9" />
 
-                                    <!-- Graduations numériques 0 à 12 (x1000 rpm) -->
                                     <g font-family="Chakra Petch, sans-serif" font-weight="700" font-size="14" text-anchor="middle">
-                                        <text x="54" y="114" fill="#71717A">0</text>
-                                        <text x="64" y="88" fill="#A1A1AA">1</text>
-                                        <text x="82" y="66" fill="#D4D4D8">2</text>
-                                        <text x="112" y="52" fill="#E4E4E7">3</text>
-                                        <text x="154" y="48" fill="#F4F4F5">4</text>
-                                        <text x="208" y="48" fill="#F4F4F5">5</text>
-                                        <text x="266" y="48" fill="#F4F4F5">6</text>
-                                        <text x="324" y="48" fill="#F4F4F5">7</text>
-                                        <text x="382" y="48" fill="#F4F4F5">8</text>
-                                        <text x="440" y="48" fill="#FBBF24">9</text>
-                                        <text x="500" y="54" fill="#E10600" font-size="15">10</text>
-                                        <text x="568" y="54" fill="#E10600" font-size="15">11</text>
-                                        <text x="636" y="54" fill="#FF2A24" font-size="15">12</text>
+                                        <text x="54" y="110" fill="#71717A">0</text>
+                                        <text x="64" y="85" fill="#A1A1AA">1</text>
+                                        <text x="82" y="64" fill="#D4D4D8">2</text>
+                                        <text x="112" y="51" fill="#E4E4E7">3</text>
+                                        <text x="154" y="47" fill="#F4F4F5">4</text>
+                                        <text x="208" y="47" fill="#F4F4F5">5</text>
+                                        <text x="266" y="47" fill="#F4F4F5">6</text>
+                                        <text x="324" y="47" fill="#F4F4F5">7</text>
+                                        <text x="382" y="47" fill="#F4F4F5">8</text>
+                                        <text x="440" y="47" fill="#FBBF24">9</text>
+                                        <text x="500" y="53" fill="#E10600" font-size="15">10</text>
+                                        <text x="568" y="53" fill="#E10600" font-size="15">11</text>
+                                        <text x="636" y="53" fill="#FF2A24" font-size="15">12</text>
                                     </g>
 
-                                    <!-- Étiquette x1000 rpm + Heure / Température air dans le coin supérieur droit -->
-                                    <text x="148" y="66" fill="#71717A" font-family="Chakra Petch, sans-serif" font-weight="600" font-size="10" letter-spacing="1.2">RPM x1000</text>
-                                    <text id="tft-rpm-inline" x="230" y="66" fill="#E4E4E7" font-family="monospace" font-weight="700" font-size="11">8 400</text>
+                                    <text x="148" y="65" fill="#71717A" font-family="Chakra Petch, sans-serif" font-weight="600" font-size="10" letter-spacing="1.2">RPM x1000</text>
+                                    <text id="tft-rpm-inline" x="230" y="65" fill="#E4E4E7" font-family="monospace" font-weight="700" font-size="11">8 400</text>
 
-                                    <!-- Bloc Heure & Air Temp sous la zone rouge -->
                                     <g font-family="Chakra Petch, sans-serif" font-weight="600" font-size="13" text-anchor="end">
-                                        <text x="646" y="80" fill="#E4E4E7">14:19</text>
-                                        <text x="586" y="80" fill="#A1A1AA">22°C</text>
+                                        <text x="646" y="78" fill="#E4E4E7">14:19</text>
+                                        <text x="586" y="78" fill="#A1A1AA">22°C</text>
                                     </g>
                                 </svg>
                             </div>
 
-                            <!-- 2. PARTIE CENTRALE : JAUGE CARBURANT (G) | VITESSE + RAPPORT (CENTRE) | TEMPÉRATURE (D) -->
-                            <div class="flex-1 grid grid-cols-12 items-center gap-2 sm:gap-4 my-0.5 sm:my-1">
+                            <!-- 2. PARTIE CENTRALE : JAUGE CARBURANT (G) | VITESSE AGRANDIE + RAPPORT (CENTRE) | TEMPÉRATURE (D) -->
+                            <div class="flex-1 grid grid-cols-12 items-center gap-1.5 sm:gap-4 my-0.5">
 
                                 <!-- Jauge Carburant Verticale (Bord Gauche) -->
                                 <div class="col-span-2 flex flex-col items-start justify-center pl-0.5 sm:pl-2">
@@ -538,26 +520,26 @@
                                     </div>
                                 </div>
 
-                                <!-- Bloc Central : Vitesse Géante + Rapport Engagé (Disposition RS 457) -->
-                                <div class="col-span-8 flex items-center justify-center gap-4 sm:gap-10">
-                                    <!-- Vitesse Numérique Principale -->
+                                <!-- Bloc Central : Vitesse Géante Agrandie + Rapport Engagé -->
+                                <div class="col-span-8 flex items-center justify-center gap-3.5 xs:gap-5 sm:gap-10">
+                                    <!-- Vitesse Numérique Principale Agrandie -->
                                     <div class="flex flex-col items-end">
-                                        <div class="flex items-baseline gap-1.5">
-                                            <span id="tft-speed-val" class="font-racing italic font-bold text-4xl xs:text-5xl sm:text-7xl lg:text-[84px] leading-[0.88] text-white tabular-nums tracking-tight drop-shadow-[0_0_24px_rgba(255,255,255,0.18)]">138</span>
+                                        <div class="flex items-baseline">
+                                            <span id="tft-speed-val" class="font-racing italic font-bold text-6xl xs:text-7xl sm:text-[106px] md:text-[124px] lg:text-[138px] leading-[0.82] text-white tabular-nums tracking-tight drop-shadow-[0_0_28px_rgba(255,255,255,0.22)]">138</span>
                                         </div>
-                                        <span class="font-racing text-[10px] sm:text-xs font-semibold tracking-[0.22em] text-zinc-400 uppercase mt-1">KM/H</span>
+                                        <span class="font-racing text-[10px] sm:text-sm font-semibold tracking-[0.24em] text-zinc-400 uppercase mt-1 sm:mt-1.5">KM/H</span>
                                     </div>
 
                                     <!-- Séparateur diagonal discret -->
-                                    <div class="h-12 sm:h-20 w-[1.5px] bg-gradient-to-b from-transparent via-white/25 to-transparent transform skew-x-[-14deg]"></div>
+                                    <div class="h-14 sm:h-24 w-[1.5px] bg-gradient-to-b from-transparent via-white/25 to-transparent transform skew-x-[-14deg]"></div>
 
                                     <!-- Indicateur de Rapport Engagé (GEAR) + Badge AQS -->
                                     <div class="flex flex-col items-center">
-                                        <div class="flex items-center gap-1.5 mb-1">
+                                        <div class="flex items-center gap-1 sm:gap-1.5 mb-1">
                                             <span class="font-mono text-[8px] sm:text-[10px] tracking-[0.2em] text-zinc-400 uppercase">GEAR</span>
                                             <span class="px-1 py-0.2 rounded bg-emerald-500/15 border border-emerald-400/40 font-mono text-[8px] sm:text-[9px] font-bold text-emerald-400">AQS</span>
                                         </div>
-                                        <div id="tft-gear-box" class="w-12 h-12 sm:w-20 sm:h-20 rounded-xl bg-aprilia-red/12 border-2 border-aprilia-red/85 flex items-center justify-center shadow-[0_0_24px_rgba(225,6,0,0.28)] transition-colors">
+                                        <div id="tft-gear-box" class="w-12 h-12 sm:w-20 sm:h-20 lg:w-22 lg:h-22 rounded-xl bg-aprilia-red/12 border-2 border-aprilia-red/85 flex items-center justify-center shadow-[0_0_24px_rgba(225,6,0,0.28)] transition-colors">
                                             <span id="tft-gear-val" class="font-racing italic font-bold text-3xl sm:text-5xl leading-none text-white tabular-nums">4</span>
                                         </div>
                                     </div>
@@ -581,10 +563,9 @@
                                 </div>
                             </div>
 
-                            <!-- 3. PARTIE INFÉRIEURE : LIGNE DE SÉPARATION + RIDING MODE + A-PRC + ODOMÈTRE -->
+                            <!-- 3. PARTIE INFÉRIEURE : RIDING MODE + A-PRC + ODOMÈTRE -->
                             <div class="pt-2 sm:pt-3 border-t border-white/15">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <!-- Riding Mode + Paramètres Électroniques (ATC / ABS / AEM) -->
                                     <div class="flex items-center gap-1.5 sm:gap-3">
                                         <button type="button" id="tft-mode-pill"
                                                 class="px-2.5 sm:px-4 py-1 rounded bg-aprilia-red text-white font-racing italic font-bold text-[11px] sm:text-sm tracking-[0.2em] uppercase shadow-[0_0_16px_rgba(225,6,0,0.65)] transition-all cursor-pointer">
@@ -608,7 +589,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Odomètre / Trip / Tension -->
                                     <div class="flex items-center gap-2.5 sm:gap-4 font-mono text-[10px] sm:text-xs tabular-nums">
                                         <div class="flex items-center gap-1">
                                             <span class="text-zinc-500">TRIP 1</span>
@@ -653,34 +633,28 @@
         </div>
     </section>
 
-    <!-- Ligne de séparation sobre -->
     <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
 
     <!-- ==================== SECTION 01 : CINÉMA (1 VUE OFFICIELLE UNIQUE, SANS RÉPÉTITION) ==================== -->
     <section id="showcase" class="relative h-[240vh] sm:h-[260vh] bg-aprilia-black">
         <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden flex items-center justify-center bg-aprilia-black">
 
-            <!-- Bandes Cinéma Letterbox Haut / Bas -->
             <div id="cinema-bar-top" class="absolute top-0 inset-x-0 h-0 bg-black z-30 border-b border-white/10 transition-all duration-150"></div>
             <div id="cinema-bar-bottom" class="absolute bottom-0 inset-x-0 h-0 bg-black z-30 border-t border-white/10 transition-all duration-150"></div>
 
-            <!-- Typographie de fond -->
             <div id="cinema-bg-text" class="absolute inset-x-0 top-1/3 -translate-y-1/2 text-center font-racing italic font-bold text-[72px] sm:text-[170px] lg:text-[240px] leading-none text-white/[0.03] tracking-wider select-none pointer-events-none z-[1] will-change-transform">
                 RS 457 GP
             </div>
 
-            <!-- Halos d'ambiance dynamiques -->
             <div id="showcase-glow" class="absolute w-[340px] sm:w-[680px] h-[240px] sm:h-[380px] bg-aprilia-red/30 rounded-full blur-[120px] sm:blur-[160px] opacity-25 pointer-events-none"></div>
             <div id="showcase-purple-glow" class="absolute right-[10%] top-[25%] w-[260px] sm:w-[460px] h-[200px] sm:h-[300px] bg-aprilia-purple/25 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
 
-            <!-- Traînées lumineuses de vitesse -->
             <div id="cinema-speed-lines" class="absolute inset-0 pointer-events-none z-10 opacity-0 transition-opacity duration-300 overflow-hidden">
                 <span class="speed-line absolute top-[24%] left-0 w-44 sm:w-72 h-[1px] bg-gradient-to-r from-transparent via-white/70 to-transparent"></span>
                 <span class="speed-line absolute top-[48%] left-0 w-56 sm:w-96 h-[1.5px] bg-gradient-to-r from-transparent via-aprilia-red/80 to-transparent" style="animation-delay: -0.55s;"></span>
                 <span class="speed-line absolute top-[71%] left-0 w-40 sm:w-64 h-[1px] bg-gradient-to-r from-transparent via-purple-400/70 to-transparent" style="animation-delay: -1.1s;"></span>
             </div>
 
-            <!-- Vue Panoramique Officielle Unique de l'Aprilia RS 457 GP Replica avec mouvements caméra fluides -->
             <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
                 <img id="cinema-hero-img"
                      src="https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/HERO-RS-457-GP-Replica-D-1920x800/original/HERO-RS-457-GP-Replica-D-1920x800.jpg"
@@ -691,7 +665,6 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-aprilia-black/80 via-transparent to-aprilia-black/60 pointer-events-none"></div>
             </div>
 
-            <!-- HUD Supérieur -->
             <div class="absolute top-3.5 left-3.5 right-3.5 sm:top-8 sm:left-8 sm:right-8 z-20 flex flex-wrap items-center justify-between gap-2 sm:gap-4 max-w-7xl mx-auto">
                 <div class="flex items-center gap-2 sm:gap-3 bg-aprilia-black/85 backdrop-blur-xl px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
                     <span class="w-2 h-2 rounded-full bg-aprilia-red shadow-[0_0_8px_#E10600] animate-pulse"></span>
@@ -718,7 +691,6 @@
                 </div>
             </div>
 
-            <!-- Séquences Narratives Empilées -->
             <div class="absolute bottom-4 sm:bottom-12 left-3.5 right-3.5 sm:left-8 sm:right-8 z-20 max-w-7xl mx-auto">
                 <div class="grid grid-cols-1 items-end">
                     <div id="cinema-step-1" class="col-start-1 row-start-1 max-w-xl carbon-weave bg-aprilia-black/90 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_rgba(0,0,0,0.92)] transition-all duration-300">
@@ -766,7 +738,6 @@
         </div>
     </section>
 
-    <!-- Ligne de séparation sobre -->
     <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
 
     <!-- ==================== SECTION 02 : LA MACHINE (2 DÉTAILS UNIQUES + POINTS CLÉS GP REPLICA) ==================== -->
@@ -787,9 +758,7 @@
                 </p>
             </div>
 
-            <!-- 2 cartes photos de détails uniques (sans répéter la vue globale) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
-                <!-- Détail 1 : Réservoir & Poste de Pilotage -->
                 <div class="reveal-on-scroll">
                     <div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
                         <span class="absolute top-3 left-3 z-20 w-5 h-5 border-t-2 border-l-2 border-aprilia-red/80 rounded-tl-lg pointer-events-none"></span>
@@ -811,7 +780,6 @@
                     </div>
                 </div>
 
-                <!-- Détail 2 : Capot Monoplace & Shifter AQS -->
                 <div class="reveal-on-scroll" style="transition-delay: 0.12s;">
                     <div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
                         <span class="absolute top-3 right-3 z-20 w-5 h-5 border-t-2 border-r-2 border-aprilia-red/80 rounded-tr-lg pointer-events-none"></span>
@@ -834,7 +802,6 @@
                 </div>
             </div>
 
-            <!-- Bandeau de 3 cartes éditoriales compactes (sans image répétée) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 reveal-on-scroll">
                 <div class="spotlight-card sport-depth-card carbon-weave rounded-2xl p-5">
                     <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">ÉQUIPEMENT DE SÉRIE</p>
@@ -855,7 +822,6 @@
         </div>
     </section>
 
-    <!-- Ligne de séparation sobre -->
     <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
 
     <!-- ==================== SECTION 03 : FICHE TECHNIQUE INTERACTIVE ==================== -->
@@ -1038,7 +1004,6 @@
             try {
                 switchSpecTab('moteur');
 
-                // Rideau d'ouverture
                 const ignitionOverlay = document.getElementById('ignition-overlay');
                 if (ignitionOverlay) {
                     setTimeout(function () {
@@ -1049,21 +1014,19 @@
                     }, 500);
                 }
 
-                // ==================== GÉNÉRATION DES SEGMENTS DU COMPTE-TOURS RS 457 ====================
+                // ==================== SEGMENTS DU COMPTE-TOURS RS 457 ====================
                 const segGroup = document.getElementById('tft-rpm-segments-group');
                 const TOTAL_SEGMENTS = 48;
                 const rpmSegments = [];
 
                 function getTachPoint(t) {
-                    // Courbe ascendante sur les premiers 22%, puis barre horizontale sur 22% -> 100%
                     if (t <= 0.22) {
                         const u = t / 0.22;
-                        // Courbe quadratique douce (30,116) -> contrôle (34,26) -> (146,22)
                         const inv = 1 - u;
                         const x = inv * inv * 30 + 2 * inv * u * 38 + u * u * 146;
-                        const y = inv * inv * 116 + 2 * inv * u * 26 + u * u * 22;
+                        const y = inv * inv * 112 + 2 * inv * u * 26 + u * u * 22;
                         const dx = 2 * inv * (38 - 30) + 2 * u * (146 - 38);
-                        const dy = 2 * inv * (26 - 116) + 2 * u * (22 - 26);
+                        const dy = 2 * inv * (26 - 112) + 2 * u * (22 - 26);
                         const angle = Math.atan2(dy, dx) * (180 / Math.PI);
                         return { x: x, y: y, angle: angle };
                     }
@@ -1158,7 +1121,7 @@
                     if (mapVal) mapVal.textContent = m.map;
                     if (absVal) absVal.textContent = m.abs;
                     if (gearBox) {
-                        gearBox.className = 'w-12 h-12 sm:w-20 sm:h-20 rounded-xl border-2 flex items-center justify-center transition-colors ' + m.gearBorder;
+                        gearBox.className = 'w-12 h-12 sm:w-20 sm:h-20 lg:w-22 lg:h-22 rounded-xl border-2 flex items-center justify-center transition-colors ' + m.gearBorder;
                     }
                     if (tint) {
                         tint.className = 'absolute inset-0 bg-gradient-to-br pointer-events-none transition-colors duration-500 ' + m.tint;
@@ -1409,7 +1372,6 @@
                         }
                     }
 
-                    // Shift-lights au-dessus de l'écran : s'activent à partir de 8 000 tr/min
                     const shiftRatio = clamp01((rpm - 7800) / 3400);
                     const litLeds = Math.ceil(shiftRatio * els.shiftLeds.length);
                     els.shiftLeds.forEach(function (led, idx) {
@@ -1427,13 +1389,11 @@
                     const isMobile = window.innerWidth < 640;
                     const headerHeight = isMobile ? 64 : 80;
 
-                    // 0. Barre globale
                     const docScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
                     if (els.globalProgress) {
                         els.globalProgress.style.width = (clamp01(window.scrollY / docScrollable) * 100).toFixed(1) + '%';
                     }
 
-                    // 1. Animation du Combiné TFT 5"
                     let targetHeroProgress = 0;
                     if (els.heroStage) {
                         const rect = els.heroStage.getBoundingClientRect();
@@ -1442,13 +1402,11 @@
                     }
                     currentHeroProgress += (targetHeroProgress - currentHeroProgress) * 0.14;
 
-                    // Sweep de démarrage (boot) puis synchro scroll ou Rev Test
                     const bootT = clamp01((now - bootStart - 450) / 1400);
                     const revT = (now - revTestStart) / revTestDuration;
                     let displayRpm, displaySpeed, displayGear;
 
                     if (revT >= 0 && revT <= 1) {
-                        // Séquence Rev Test : montée rapide jusqu'à 11 500 tr/min puis redescente
                         const curve = revT < 0.55
                             ? Math.pow(revT / 0.55, 0.7)
                             : 1 - Math.pow((revT - 0.55) / 0.45, 1.4);
@@ -1461,7 +1419,6 @@
                         displaySpeed = Math.round(sweep * 188);
                         displayGear = sweep > 0.2 ? String(Math.min(6, Math.ceil(sweep * 6))) : 'N';
                     } else {
-                        // Synchronisé au scroll : montée fluide en régime & vitesse
                         const idlePulse = Math.sin(now / 420) * 120;
                         displayRpm = Math.round(3200 + currentHeroProgress * 8200 + idlePulse);
                         displaySpeed = Math.round(52 + currentHeroProgress * 134);
@@ -1495,7 +1452,6 @@
                         els.heroWatermark.style.transform = 'translate3d(0, calc(-50% + ' + (currentHeroProgress * 55).toFixed(1) + 'px), 0)';
                     }
 
-                    // 2. Section Cinéma (1 image unique animée en cadrages caméra)
                     if (els.showcase) {
                         const sRect = els.showcase.getBoundingClientRect();
                         const sScrollable = Math.max(1, sRect.height - (window.innerHeight - headerHeight));
@@ -1504,8 +1460,6 @@
 
                         const p = currentCinemaProgress;
                         const activeStep = p < 0.34 ? 1 : (p < 0.68 ? 2 : 3);
-
-                        // Mouvement panoramique fluide sur la vue officielle RS 457 GP Replica
                         const cScale = 1.06 + Math.sin(p * Math.PI) * 0.14;
                         const cShiftX = (0.5 - p) * 6.5;
                         const cShiftY = (p - 0.5) * 2.5;
@@ -1562,7 +1516,6 @@
                         }
                     }
 
-                    // 3. Parallaxe douce des 2 photos de détail
                     els.galleryImgs.forEach(function (img) {
                         const parent = img.parentElement;
                         if (!parent) return;
