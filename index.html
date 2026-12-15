@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Mon Aprilia RS 457 GP Replica</title>
+    <title>Mon Aprilia RS 457 GP Replica // Noale Factory DNA</title>
     <meta name="description" content="Portfolio personnel (@paulvictor.ig) dédié à sa passion pour l'Aprilia RS 457 GP Replica.">
 
     <!-- Polices Google Fonts : Chakra Petch (Sportbike / TFT), Oswald (Titres) & Inter (Corps) -->
@@ -27,11 +27,11 @@
                     },
                     colors: {
                         aprilia: {
-                            black: '#08080A',
-                            dark: '#0F0F13',
-                            charcoal: '#16161C',
+                            black: '#070709',
+                            dark: '#0D0D11',
+                            charcoal: '#15151B',
                             red: '#E10600',
-                            crimson: '#B80500',
+                            crimson: '#A80400',
                             purple: '#6D28D9',
                             silver: '#A1A1AA',
                             offwhite: '#F4F4F5'
@@ -44,22 +44,32 @@
                         },
                         pulseGlow: {
                             '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
-                            '50%': { opacity: '0.88', transform: 'scale(1.05)' }
+                            '50%': { opacity: '0.92', transform: 'scale(1.06)' }
                         },
                         beamSweep: {
-                            '0%, 100%': { transform: 'translateX(-12%) rotate(-24deg)', opacity: '0.15' },
-                            '50%': { transform: 'translateX(12%) rotate(-20deg)', opacity: '0.3' }
+                            '0%, 100%': { transform: 'translateX(-12%) rotate(-24deg)', opacity: '0.16' },
+                            '50%': { transform: 'translateX(12%) rotate(-20deg)', opacity: '0.32' }
                         },
                         speedStreak: {
                             '0%': { transform: 'translateX(120%)', opacity: '0' },
-                            '25%': { opacity: '0.8' },
+                            '25%': { opacity: '0.85' },
                             '100%': { transform: 'translateX(-160%)', opacity: '0' }
+                        },
+                        marqueeTrack: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        scanLine: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(400%)' }
                         }
                     },
                     animation: {
                         'fade-up': 'fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                         'pulse-glow': 'pulseGlow 3.6s ease-in-out infinite',
-                        'beam-sweep': 'beamSweep 9s ease-in-out infinite'
+                        'beam-sweep': 'beamSweep 9s ease-in-out infinite',
+                        'marquee-track': 'marqueeTrack 28s linear infinite',
+                        'scan-line': 'scanLine 4.5s linear infinite'
                     }
                 }
             }
@@ -68,7 +78,7 @@
 
     <style>
         html, body {
-            background-color: #08080A;
+            background-color: #070709;
             color: #F4F4F5;
             overflow-x: clip;
         }
@@ -77,28 +87,44 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* Fibre de carbone tissée haute densité Aprilia Racing */
         .carbon-weave {
-            background-color: #131318;
+            background-color: #121217;
             background-image:
-                linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.45) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.45) 75%);
-            background-size: 12px 12px;
-            background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+                linear-gradient(45deg, rgba(255, 255, 255, 0.026) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.026) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.5) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.5) 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0;
         }
 
         .carbon-pattern {
             background-image:
                 radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
-                radial-gradient(rgba(225, 6, 0, 0.06) 1px, transparent 0);
+                radial-gradient(rgba(225, 6, 0, 0.07) 1px, transparent 0);
             background-size: 24px 24px;
             background-position: 0 0, 12px 12px;
         }
 
+        /* Vibreur de circuit (Curb Rouge / Blanc / Noir) */
+        .racing-curb {
+            height: 6px;
+            background: repeating-linear-gradient(
+                -55deg,
+                #E10600 0px,
+                #E10600 18px,
+                #F4F4F5 18px,
+                #F4F4F5 36px,
+                #0D0D11 36px,
+                #0D0D11 54px
+            );
+            opacity: 0.72;
+        }
+
         .perspective-floor {
             background-image:
-                linear-gradient(to right, rgba(225, 6, 0, 0.14) 1px, transparent 1px),
+                linear-gradient(to right, rgba(225, 6, 0, 0.16) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
             background-size: 52px 52px;
             transform: perspective(650px) rotateX(68deg);
@@ -120,7 +146,7 @@
                 inset 0 2px 1px rgba(255, 255, 255, 0.18),
                 inset 0 -3px 8px rgba(0, 0, 0, 0.95),
                 0 38px 90px -18px rgba(0, 0, 0, 0.98),
-                0 0 65px rgba(225, 6, 0, 0.18);
+                0 0 70px rgba(225, 6, 0, 0.2);
         }
 
         /* Dalle LCD TFT 5" avec matrice sous-pixels et traitement anti-reflet */
@@ -157,8 +183,8 @@
         .sport-depth-card {
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.14),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.7),
-                0 24px 50px -16px rgba(0, 0, 0, 0.92);
+                inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+                0 24px 50px -16px rgba(0, 0, 0, 0.94);
             border: 1px solid rgba(255, 255, 255, 0.11);
             transform-style: preserve-3d;
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
@@ -168,8 +194,8 @@
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.24),
                 0 32px 65px -14px rgba(0, 0, 0, 0.98),
-                0 0 36px -8px rgba(225, 6, 0, 0.35);
-            border-color: rgba(225, 6, 0, 0.48);
+                0 0 38px -8px rgba(225, 6, 0, 0.38);
+            border-color: rgba(225, 6, 0, 0.52);
         }
 
         .recessed-track {
@@ -183,8 +209,8 @@
         .pit-light-beam {
             background: linear-gradient(
                 180deg,
-                rgba(225, 6, 0, 0.25) 0%,
-                rgba(109, 40, 217, 0.11) 45%,
+                rgba(225, 6, 0, 0.26) 0%,
+                rgba(109, 40, 217, 0.13) 45%,
                 transparent 100%
             );
             filter: blur(42px);
@@ -204,8 +230,8 @@
             padding: 1px;
             background: radial-gradient(
                 360px circle at var(--spot-x) var(--spot-y),
-                rgba(225, 6, 0, 0.72),
-                rgba(109, 40, 217, 0.35) 40%,
+                rgba(225, 6, 0, 0.78),
+                rgba(109, 40, 217, 0.38) 40%,
                 transparent 75%
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -224,7 +250,7 @@
             border-radius: inherit;
             background: radial-gradient(
                 420px circle at var(--spot-x) var(--spot-y),
-                rgba(225, 6, 0, 0.12),
+                rgba(225, 6, 0, 0.13),
                 transparent 65%
             );
             opacity: 0;
@@ -267,44 +293,71 @@
         .tft-3d-body {
             transform-style: preserve-3d;
         }
+
+        /* Signature DRL Triple LED Aprilia RS */
+        .aprilia-drl-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 18px rgba(225, 6, 0, 0.85));
+        }
+
+        /* Grille télémétrique de précision */
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(225, 6, 0, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-aprilia-red selection:text-white">
 
     <!-- ==================== HALO LUMINEUX CURSEUR (DESKTOP) ==================== -->
     <div id="cursor-light-aura"
-         class="hidden md:block fixed top-0 left-0 w-[520px] h-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none z-30 opacity-0 transition-opacity duration-500"
-         style="background: radial-gradient(circle, rgba(225,6,0,0.11) 0%, rgba(109,40,217,0.05) 42%, transparent 72%); filter: blur(20px);">
+         class="hidden md:block fixed top-0 left-0 w-[540px] h-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none z-30 opacity-0 transition-opacity duration-500"
+         style="background: radial-gradient(circle, rgba(225,6,0,0.13) 0%, rgba(109,40,217,0.06) 42%, transparent 72%); filter: blur(22px);">
     </div>
 
     <!-- ==================== RIDEAU D'OUVERTURE IGNITION ==================== -->
     <div id="ignition-overlay" class="fixed inset-0 z-[100] bg-aprilia-black flex flex-col items-center justify-center transition-opacity duration-700 pointer-events-none px-4">
-        <div class="flex items-center gap-3 mb-5">
-            <span class="w-10 sm:w-14 h-1.5 rounded-full bg-white shadow-[0_0_20px_#ffffff,0_0_40px_#E10600] transform -skew-x-[25deg]"></span>
-            <span class="w-4 h-2 rounded-full bg-aprilia-red shadow-[0_0_22px_#E10600] animate-ping"></span>
-            <span class="w-10 sm:w-14 h-1.5 rounded-full bg-white shadow-[0_0_20px_#ffffff,0_0_40px_#E10600] transform skew-x-[25deg]"></span>
-        </div>
-        <p class="font-racing italic font-bold text-lg sm:text-2xl tracking-[0.24em] uppercase text-white text-center">
+        <!-- Signature lumineuse Triple LED Aprilia RS au démarrage -->
+        <svg class="w-48 sm:w-64 h-14 mb-4 aprilia-drl-glow" viewBox="0 0 260 56" fill="none" aria-hidden="true">
+            <path d="M12 16 L64 40 L108 40" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M248 16 L196 40 L152 40" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M116 40 L130 24 L144 40" stroke="#E10600" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="font-racing italic font-bold text-lg sm:text-2xl tracking-[0.26em] uppercase text-white text-center">
             APRILIA <span class="text-aprilia-red">RS 457</span>
         </p>
-        <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] text-zinc-500 uppercase mt-1">INITIALISATION TFT 5"</p>
+        <div class="flex items-center gap-2 mt-1.5">
+            <span class="w-3 h-1 bg-emerald-500 rounded-xs"></span>
+            <span class="w-3 h-1 bg-white rounded-xs"></span>
+            <span class="w-3 h-1 bg-aprilia-red rounded-xs"></span>
+            <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] text-zinc-400 uppercase ml-1">NOALE RACING // CHECK TFT 5"</p>
+        </div>
     </div>
 
     <!-- ==================== NAVIGATION ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-aprilia-black/90 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-aprilia-black/92 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.88)]">
+        <!-- Liseré Tricolore Italien ultra-fin en haut -->
+        <div class="h-[2px] w-full flex">
+            <div class="w-1/3 bg-emerald-600/80"></div>
+            <div class="w-1/3 bg-white/80"></div>
+            <div class="w-1/3 bg-aprilia-red"></div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <a href="#hero-tft-stage" class="flex items-center gap-3 sm:gap-3.5 group">
                     <div class="relative flex items-center gap-1">
-                        <span class="w-2 h-7 sm:h-8 bg-aprilia-red rounded-sm inline-block transform -skew-x-[20deg] group-hover:scale-y-110 transition-transform shadow-[0_0_18px_rgba(225,6,0,0.75)]"></span>
-                        <span class="w-1 h-5 sm:h-6 bg-white/85 rounded-sm inline-block transform -skew-x-[20deg] group-hover:translate-x-0.5 transition-transform"></span>
+                        <span class="w-2 h-7 sm:h-8 bg-aprilia-red rounded-sm inline-block transform -skew-x-[20deg] group-hover:scale-y-110 transition-transform shadow-[0_0_18px_rgba(225,6,0,0.8)]"></span>
+                        <span class="w-1 h-5 sm:h-6 bg-white/90 rounded-sm inline-block transform -skew-x-[20deg] group-hover:translate-x-0.5 transition-transform"></span>
+                        <span class="w-1 h-4 sm:h-5 bg-aprilia-purple rounded-sm inline-block transform -skew-x-[20deg] group-hover:translate-x-1 transition-transform"></span>
                     </div>
                     <div class="flex flex-col">
                         <div class="flex items-center gap-2">
                             <span class="font-racing italic text-lg sm:text-2xl font-bold tracking-wider uppercase leading-none text-white pr-1">Ma moto</span>
-                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-aprilia-red/20 border border-aprilia-red/50 font-racing italic text-[9px] sm:text-[10px] font-bold text-aprilia-red tracking-widest">457</span>
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-aprilia-red/20 border border-aprilia-red/60 font-racing italic text-[9px] sm:text-[10px] font-bold text-aprilia-red tracking-widest">457</span>
                         </div>
-                        <span class="text-[9px] sm:text-[10px] font-racing tracking-[0.2em] sm:tracking-[0.25em] text-aprilia-silver uppercase mt-0.5">GP REPLICA // SPORTBIKE</span>
+                        <span class="text-[9px] sm:text-[10px] font-racing tracking-[0.2em] sm:tracking-[0.25em] text-aprilia-silver uppercase mt-0.5">GP REPLICA // NOALE DNA</span>
                     </div>
                 </a>
 
@@ -378,12 +431,12 @@
         <div class="fixed inset-0 pointer-events-none opacity-20 -z-10">
             <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] sm:bg-[size:64px_64px]"></div>
         </div>
-        <div class="absolute inset-x-0 bottom-0 h-[55vh] perspective-floor pointer-events-none opacity-65"></div>
+        <div class="absolute inset-x-0 bottom-0 h-[55vh] perspective-floor pointer-events-none opacity-70"></div>
 
         <div class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="pit-light-beam animate-beam-sweep absolute -top-24 left-[15%] w-48 sm:w-80 h-[520px]"></div>
             <div class="pit-light-beam animate-beam-sweep absolute -top-20 right-[12%] w-44 sm:w-72 h-[480px]" style="animation-delay: -4.5s;"></div>
-            <div class="animate-pulse-glow absolute top-20 left-1/2 -translate-x-1/2 w-[340px] sm:w-[620px] h-[240px] sm:h-[360px] bg-aprilia-red/20 rounded-full blur-[110px] sm:blur-[145px]"></div>
+            <div class="animate-pulse-glow absolute top-20 left-1/2 -translate-x-1/2 w-[340px] sm:w-[620px] h-[240px] sm:h-[360px] bg-aprilia-red/22 rounded-full blur-[110px] sm:blur-[145px]"></div>
         </div>
 
         <div class="sticky top-16 sm:top-20 min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-3 sm:py-5 overflow-hidden tft-perspective-stage">
@@ -394,9 +447,17 @@
 
             <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 w-full relative z-10 space-y-3 sm:space-y-4">
 
-                <!-- En-tête épuré au-dessus du combiné TFT -->
+                <!-- En-tête avec signature DRL Triple-LED Aprilia -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 opacity-0 animate-fade-up" style="animation-delay: 0.15s;">
                     <div>
+                        <div class="flex items-center gap-2.5 mb-1">
+                            <svg class="w-16 h-4 aprilia-drl-glow" viewBox="0 0 130 28" fill="none" aria-hidden="true">
+                                <path d="M4 6 L34 22 L54 22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M126 6 L96 22 L76 22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M58 22 L65 12 L72 22" stroke="#E10600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="font-mono text-[10px] tracking-[0.26em] text-zinc-400 uppercase">NOALE FACTORY // #RSGP</span>
+                        </div>
                         <h1 class="font-racing italic font-bold uppercase tracking-tight leading-[0.96] text-xl xs:text-2xl sm:text-4xl lg:text-5xl text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.9)]">
                             <span class="text-zinc-500">//</span>
                             <span class="bg-gradient-to-r from-white via-zinc-100 to-aprilia-red bg-clip-text text-transparent pr-1.5">APRILIA RS 457</span>
@@ -411,7 +472,7 @@
                             <span>Mode</span>
                         </button>
                         <button type="button" id="rev-test-btn"
-                                class="inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-aprilia-red/90 hover:bg-aprilia-red border border-aprilia-red font-racing italic text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white transition-all cursor-pointer shadow-[0_8px_22px_rgba(225,6,0,0.45)]">
+                                class="inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-aprilia-red/90 hover:bg-aprilia-red border border-aprilia-red font-racing italic text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white transition-all cursor-pointer shadow-[0_8px_22px_rgba(225,6,0,0.45)] active:scale-95">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                             </svg>
@@ -522,7 +583,6 @@
 
                                 <!-- Bloc Central : Vitesse Géante Agrandie + Rapport Engagé -->
                                 <div class="col-span-8 flex items-center justify-center gap-3.5 xs:gap-5 sm:gap-10">
-                                    <!-- Vitesse Numérique Principale Agrandie -->
                                     <div class="flex flex-col items-end">
                                         <div class="flex items-baseline">
                                             <span id="tft-speed-val" class="font-racing italic font-bold text-6xl xs:text-7xl sm:text-[106px] md:text-[124px] lg:text-[138px] leading-[0.82] text-white tabular-nums tracking-tight drop-shadow-[0_0_28px_rgba(255,255,255,0.22)]">138</span>
@@ -530,10 +590,8 @@
                                         <span class="font-racing text-[10px] sm:text-sm font-semibold tracking-[0.24em] text-zinc-400 uppercase mt-1 sm:mt-1.5">KM/H</span>
                                     </div>
 
-                                    <!-- Séparateur diagonal discret -->
                                     <div class="h-14 sm:h-24 w-[1.5px] bg-gradient-to-b from-transparent via-white/25 to-transparent transform skew-x-[-14deg]"></div>
 
-                                    <!-- Indicateur de Rapport Engagé (GEAR) + Badge AQS -->
                                     <div class="flex flex-col items-center">
                                         <div class="flex items-center gap-1 sm:gap-1.5 mb-1">
                                             <span class="font-mono text-[8px] sm:text-[10px] tracking-[0.2em] text-zinc-400 uppercase">GEAR</span>
@@ -633,9 +691,43 @@
         </div>
     </section>
 
-    <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+    <!-- Ruban Télémétrique Aprilia Racing (Ticker Piste) -->
+    <div class="relative bg-aprilia-black border-y border-white/10 py-2.5 overflow-hidden select-none">
+        <div class="flex whitespace-nowrap animate-marquee-track font-racing italic font-bold text-xs sm:text-sm uppercase tracking-[0.22em] text-zinc-400">
+            <div class="flex items-center gap-8 pr-8">
+                <span class="text-aprilia-red">●</span>
+                <span>APRILIA RACING NOALE</span>
+                <span class="text-white">457 CM³ PARALLEL TWIN 270°</span>
+                <span class="text-aprilia-red">●</span>
+                <span>35 KW / 47,6 CV PERMIS A2</span>
+                <span class="text-aprilia-purple">●</span>
+                <span>159 KG DRY WEIGHT</span>
+                <span class="text-aprilia-red">●</span>
+                <span>AQS QUICKSHIFTER UP &amp; DOWN</span>
+                <span class="text-white">●</span>
+                <span>BYBRE RADIAL 320MM</span>
+                <span class="text-aprilia-red">●</span>
+                <span>TWIN-SPAR ALUMINIUM FRAME</span>
+            </div>
+            <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+                <span class="text-aprilia-red">●</span>
+                <span>APRILIA RACING NOALE</span>
+                <span class="text-white">457 CM³ PARALLEL TWIN 270°</span>
+                <span class="text-aprilia-red">●</span>
+                <span>35 KW / 47,6 CV PERMIS A2</span>
+                <span class="text-aprilia-purple">●</span>
+                <span>159 KG DRY WEIGHT</span>
+                <span class="text-aprilia-red">●</span>
+                <span>AQS QUICKSHIFTER UP &amp; DOWN</span>
+                <span class="text-white">●</span>
+                <span>BYBRE RADIAL 320MM</span>
+                <span class="text-aprilia-red">●</span>
+                <span>TWIN-SPAR ALUMINIUM FRAME</span>
+            </div>
+        </div>
+    </div>
 
-    <!-- ==================== SECTION 01 : CINÉMA (1 VUE OFFICIELLE UNIQUE, SANS RÉPÉTITION) ==================== -->
+    <!-- ==================== SECTION 01 : CINÉMA (1 VUE OFFICIELLE UNIQUE) ==================== -->
     <section id="showcase" class="relative h-[240vh] sm:h-[260vh] bg-aprilia-black">
         <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden flex items-center justify-center bg-aprilia-black">
 
@@ -646,13 +738,13 @@
                 RS 457 GP
             </div>
 
-            <div id="showcase-glow" class="absolute w-[340px] sm:w-[680px] h-[240px] sm:h-[380px] bg-aprilia-red/30 rounded-full blur-[120px] sm:blur-[160px] opacity-25 pointer-events-none"></div>
-            <div id="showcase-purple-glow" class="absolute right-[10%] top-[25%] w-[260px] sm:w-[460px] h-[200px] sm:h-[300px] bg-aprilia-purple/25 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+            <div id="showcase-glow" class="absolute w-[340px] sm:w-[680px] h-[240px] sm:h-[380px] bg-aprilia-red/35 rounded-full blur-[120px] sm:blur-[160px] opacity-25 pointer-events-none"></div>
+            <div id="showcase-purple-glow" class="absolute right-[10%] top-[25%] w-[260px] sm:w-[460px] h-[200px] sm:h-[300px] bg-aprilia-purple/30 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
 
             <div id="cinema-speed-lines" class="absolute inset-0 pointer-events-none z-10 opacity-0 transition-opacity duration-300 overflow-hidden">
                 <span class="speed-line absolute top-[24%] left-0 w-44 sm:w-72 h-[1px] bg-gradient-to-r from-transparent via-white/70 to-transparent"></span>
-                <span class="speed-line absolute top-[48%] left-0 w-56 sm:w-96 h-[1.5px] bg-gradient-to-r from-transparent via-aprilia-red/80 to-transparent" style="animation-delay: -0.55s;"></span>
-                <span class="speed-line absolute top-[71%] left-0 w-40 sm:w-64 h-[1px] bg-gradient-to-r from-transparent via-purple-400/70 to-transparent" style="animation-delay: -1.1s;"></span>
+                <span class="speed-line absolute top-[48%] left-0 w-56 sm:w-96 h-[1.5px] bg-gradient-to-r from-transparent via-aprilia-red/85 to-transparent" style="animation-delay: -0.55s;"></span>
+                <span class="speed-line absolute top-[71%] left-0 w-40 sm:w-64 h-[1px] bg-gradient-to-r from-transparent via-purple-400/75 to-transparent" style="animation-delay: -1.1s;"></span>
             </div>
 
             <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
@@ -716,7 +808,7 @@
                     <div id="cinema-step-3" class="col-start-1 row-start-1 max-w-xl carbon-weave bg-aprilia-black/90 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_rgba(0,0,0,0.92)] opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
                         <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.22em] text-aprilia-red uppercase">03 // DOTATION GP REPLICA</span>
                         <h2 class="font-racing italic font-bold text-xl sm:text-4xl uppercase text-white mt-0.5 sm:mt-1">
-                            CAPOT MONOPLACE & QUICKSHIFTER
+                            CAPOT MONOPLACE &amp; QUICKSHIFTER
                         </h2>
                         <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-1.5 sm:mt-2">
                             Livrée de série avec le capot de selle passager profilé, le quickshifter bidirectionnel Up/Down (AQS) et des plaquettes de frein avant racing haute friction.
@@ -738,12 +830,12 @@
         </div>
     </section>
 
-    <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+    <div class="racing-curb"></div>
 
-    <!-- ==================== SECTION 02 : LA MACHINE (2 DÉTAILS UNIQUES + POINTS CLÉS GP REPLICA) ==================== -->
+    <!-- ==================== SECTION 02 : LA MACHINE (SANS LES 2 IMAGES — ARCHITECTURE & TÉLÉMÉTRIE) ==================== -->
     <section id="machine" class="scroll-mt-16 sm:scroll-mt-20 relative py-16 sm:py-28 carbon-pattern overflow-hidden">
-        <div class="absolute -left-24 top-1/3 w-72 sm:w-[460px] h-72 sm:h-[460px] bg-aprilia-red/12 rounded-full blur-[130px] pointer-events-none"></div>
-        <div class="absolute -right-24 bottom-10 w-64 sm:w-[400px] h-64 sm:h-[400px] bg-aprilia-purple/12 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute -left-24 top-1/3 w-72 sm:w-[460px] h-72 sm:h-[460px] bg-aprilia-red/14 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute -right-24 bottom-10 w-64 sm:w-[400px] h-64 sm:h-[400px] bg-aprilia-purple/14 rounded-full blur-[130px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14 reveal-on-scroll">
@@ -758,63 +850,143 @@
                 </p>
             </div>
 
+            <!-- Deux Cartes Techniques Interactive Blueprint (Remplace les deux images supprimées) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                <!-- Carte 01 : Poste de Pilotage & Ergonomie -->
                 <div class="reveal-on-scroll">
-                    <div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
-                        <span class="absolute top-3 left-3 z-20 w-5 h-5 border-t-2 border-l-2 border-aprilia-red/80 rounded-tl-lg pointer-events-none"></span>
+                    <div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between p-6 sm:p-8 blueprint-grid">
+                        <span class="absolute top-3 left-3 z-20 w-5 h-5 border-t-2 border-l-2 border-aprilia-red/85 rounded-tl-lg pointer-events-none"></span>
+                        <span class="absolute bottom-3 right-3 z-20 w-5 h-5 border-b-2 border-r-2 border-aprilia-purple/70 rounded-br-lg pointer-events-none"></span>
 
-                        <div class="aspect-[16/10] overflow-hidden bg-black relative">
-                            <img src="image_56cd10.jpg"
-                                 onerror="this.onerror=null;this.src='https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/HERO-RS-457-GP-Replica-D-1920x800/original/HERO-RS-457-GP-Replica-D-1920x800.jpg';this.style.objectPosition='28% 35%';this.style.transform='scale(1.35)';"
-                                 alt="Réservoir et poste de pilotage Aprilia RS 457 GP Replica"
-                                 class="parallax-gallery-img w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 will-change-transform">
-                        </div>
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <span class="font-racing italic text-[11px] font-bold tracking-widest text-aprilia-red uppercase">01 // POSTE DE PILOTAGE</span>
+                                <span class="px-2.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-zinc-300">CLIP-ON // NOIR</span>
+                            </div>
 
-                        <div class="p-5 sm:p-7 flex-1 border-t border-white/10 bg-gradient-to-b from-aprilia-charcoal/90 to-aprilia-black/95">
-                            <span class="font-racing italic text-[11px] font-bold tracking-widest text-aprilia-red uppercase">01 // POSTE DE PILOTAGE</span>
-                            <h3 class="font-racing italic font-bold text-lg sm:text-2xl uppercase text-white mt-1">Té Supérieur Noir & Ergonomie Sport</h3>
-                            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                            <!-- Schéma vectoriel télémétrique du té supérieur & demi-guidons -->
+                            <div class="relative rounded-2xl bg-aprilia-black/80 border border-white/10 p-4 sm:p-5 mb-6 overflow-hidden">
+                                <svg class="w-full h-28 sm:h-32" viewBox="0 0 360 110" fill="none" aria-hidden="true">
+                                    <!-- Axes et repères angulaires -->
+                                    <line x1="180" y1="8" x2="180" y2="102" stroke="rgba(225,6,0,0.35)" stroke-dasharray="4 4"/>
+                                    <circle cx="180" cy="54" r="38" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                    <circle cx="180" cy="54" r="22" stroke="rgba(225,6,0,0.45)" stroke-width="1.5"/>
+                                    <!-- Té supérieur CNC noir -->
+                                    <path d="M112 52 L145 34 L215 34 L248 52 L236 66 L195 62 L165 62 L124 66 Z" fill="#18181F" stroke="#E10600" stroke-width="1.5"/>
+                                    <!-- Tubes de fourche Ø 41 mm -->
+                                    <circle cx="128" cy="52" r="11" fill="#0A0A0E" stroke="#F4F4F5" stroke-width="2"/>
+                                    <circle cx="232" cy="52" r="11" fill="#0A0A0E" stroke="#F4F4F5" stroke-width="2"/>
+                                    <!-- Demi-guidons inclinés -->
+                                    <path d="M117 55 L42 78" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M243 55 L318 78" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                                    <!-- Colonne centrale -->
+                                    <circle cx="180" cy="48" r="8" fill="#E10600"/>
+                                    <text x="20" y="22" fill="#71717A" font-family="monospace" font-size="9">FORK Ø41MM</text>
+                                    <text x="268" y="22" fill="#E10600" font-family="monospace" font-size="9">ANGLE 24.1°</text>
+                                    <text x="20" y="98" fill="#A1A1AA" font-family="monospace" font-size="9">CHASSE 103 MM</text>
+                                    <text x="256" y="98" fill="#A1A1AA" font-family="monospace" font-size="9">SELLE 800 MM</text>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-racing italic font-bold text-xl sm:text-2xl uppercase text-white">Té Supérieur Noir &amp; Ergonomie Sport</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-2.5 leading-relaxed">
                                 Demi-guidons fixés au-dessus du té supérieur peint en noir, commandes rétroéclairées et réservoir sculpté pour verrouiller parfaitement les appuis au freinage.
                             </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 pt-5 mt-6 border-t border-white/10 font-mono text-[10px] sm:text-xs tabular-nums">
+                            <div class="bg-black/50 rounded-lg px-2.5 py-2 border border-white/5">
+                                <span class="text-zinc-500 block text-[9px]">CHASSE</span>
+                                <span class="text-white font-bold">103 mm</span>
+                            </div>
+                            <div class="bg-black/50 rounded-lg px-2.5 py-2 border border-white/5">
+                                <span class="text-zinc-500 block text-[9px]">EMPATTEMENT</span>
+                                <span class="text-white font-bold">1 350 mm</span>
+                            </div>
+                            <div class="bg-black/50 rounded-lg px-2.5 py-2 border border-white/5">
+                                <span class="text-zinc-500 block text-[9px]">COMMODOS</span>
+                                <span class="text-aprilia-red font-bold">LED BACKLIT</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Carte 02 : Exclusivité GP Replica -->
                 <div class="reveal-on-scroll" style="transition-delay: 0.12s;">
-                    <div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
-                        <span class="absolute top-3 right-3 z-20 w-5 h-5 border-t-2 border-r-2 border-aprilia-red/80 rounded-tr-lg pointer-events-none"></span>
+                    <div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between p-6 sm:p-8 blueprint-grid">
+                        <span class="absolute top-3 right-3 z-20 w-5 h-5 border-t-2 border-r-2 border-aprilia-red/85 rounded-tr-lg pointer-events-none"></span>
+                        <span class="absolute bottom-3 left-3 z-20 w-5 h-5 border-b-2 border-l-2 border-aprilia-purple/70 rounded-bl-lg pointer-events-none"></span>
 
-                        <div class="aspect-[16/10] overflow-hidden bg-black relative">
-                            <img src="image_56cd6d.jpg"
-                                 onerror="this.onerror=null;this.src='https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/HERO-RS-457-GP-Replica-D-1920x800/original/HERO-RS-457-GP-Replica-D-1920x800.jpg';this.style.objectPosition='78% 42%';this.style.transform='scale(1.4)';"
-                                 alt="Capot de selle monoplace Aprilia RS 457 GP Replica"
-                                 class="parallax-gallery-img w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 will-change-transform">
-                        </div>
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <span class="font-racing italic text-[11px] font-bold tracking-widest text-aprilia-red uppercase">02 // EXCLUSIVITÉ GP REPLICA</span>
+                                <span class="px-2.5 py-0.5 rounded bg-aprilia-red/15 border border-aprilia-red/40 font-mono text-[10px] text-aprilia-red font-bold">PACK PISTE SÉRIE</span>
+                            </div>
 
-                        <div class="p-5 sm:p-7 flex-1 border-t border-white/10 bg-gradient-to-b from-aprilia-charcoal/90 to-aprilia-black/95">
-                            <span class="font-racing italic text-[11px] font-bold tracking-widest text-aprilia-red uppercase">02 // EXCLUSIVITÉ GP REPLICA</span>
-                            <h3 class="font-racing italic font-bold text-lg sm:text-2xl uppercase text-white mt-1">Capot Monoplace & Quickshifter AQS</h3>
-                            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                            <!-- Schéma télémétrique Quickshifter AQS & Capot Monoplace -->
+                            <div class="relative rounded-2xl bg-aprilia-black/80 border border-white/10 p-4 sm:p-5 mb-6 overflow-hidden">
+                                <svg class="w-full h-28 sm:h-32" viewBox="0 0 360 110" fill="none" aria-hidden="true">
+                                    <!-- Silhouette coque arrière monoplace profilée -->
+                                    <path d="M36 74 Q115 24 225 32 L322 20 L306 54 Q210 66 125 82 Z" fill="#18181F" stroke="#FFFFFF" stroke-width="1.6"/>
+                                    <path d="M135 46 L295 29" stroke="#E10600" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M155 56 L275 42" stroke="#6D28D9" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Impulsion Quickshifter Up / Down -->
+                                    <g transform="translate(46, 22)">
+                                        <rect x="0" y="0" width="76" height="24" rx="5" fill="#0B0B0F" stroke="#34D399" stroke-width="1.2"/>
+                                        <text x="38" y="15" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="9" font-weight="bold">AQS UP/DOWN</text>
+                                    </g>
+                                    <text x="20" y="98" fill="#A1A1AA" font-family="monospace" font-size="9">CAPOT MONOPLACE</text>
+                                    <text x="228" y="98" fill="#E10600" font-family="monospace" font-size="9">PLAQUETTES RACING</text>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-racing italic font-bold text-xl sm:text-2xl uppercase text-white">Capot Monoplace &amp; Quickshifter AQS</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-2.5 leading-relaxed">
                                 Coque arrière monoplace incluse d'origine, shifter bidirectionnel Up/Down pour enchaîner les rapports sans couper les gaz et plaquettes avant racing homologuées route.
                             </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 pt-5 mt-6 border-t border-white/10 font-mono text-[10px] sm:text-xs tabular-nums">
+                            <div class="bg-black/50 rounded-lg px-2.5 py-2 border border-white/5">
+                                <span class="text-zinc-500 block text-[9px]">SHIFTER</span>
+                                <span class="text-emerald-400 font-bold">UP / DOWN</span>
+                            </div>
+                            <div class="bg-black/50 rounded-lg px-2.5 py-2 border border-white/5">
+                                <span class="text-zinc-500 block text-[9px]">COQUE AR.</span>
+                                <span class="text-white font-bold">MONOPLACE</span>
+                            </div>
+                            <div class="bg-black/50 rounded-lg px-2.5 py-2 border border-white/5">
+                                <span class="text-zinc-500 block text-[9px]">FRICTION</span>
+                                <span class="text-aprilia-red font-bold">HIGH-GRIP</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
+            <!-- 3 Piliers Techniques GP Replica -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 reveal-on-scroll">
                 <div class="spotlight-card sport-depth-card carbon-weave rounded-2xl p-5">
-                    <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">ÉQUIPEMENT DE SÉRIE</p>
-                    <p class="font-racing italic font-bold text-lg text-white uppercase mt-1">Cadre & Bras Noir</p>
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">ÉQUIPEMENT DE SÉRIE</p>
+                        <span class="font-mono text-[10px] text-zinc-500">#01</span>
+                    </div>
+                    <p class="font-racing italic font-bold text-lg text-white uppercase mt-1">Cadre &amp; Bras Noir</p>
                     <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Finition spécifique noir profond sur le cadre aluminium double poutre et le bras oscillant.</p>
                 </div>
                 <div class="spotlight-card sport-depth-card carbon-weave rounded-2xl p-5">
-                    <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">FREINAGE RACING</p>
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">FREINAGE RACING</p>
+                        <span class="font-mono text-[10px] text-zinc-500">#02</span>
+                    </div>
                     <p class="font-racing italic font-bold text-lg text-white uppercase mt-1">Plaquettes Haute Friction</p>
                     <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Étrier radial ByBre 4 pistons sur disque flottant 320 mm avec durites tressées métalliques.</p>
                 </div>
                 <div class="spotlight-card sport-depth-card carbon-weave rounded-2xl p-5">
-                    <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">RAPPORT POIDS / PUISSANCE</p>
+                    <div class="flex items-center justify-between mb-1">
+                        <p class="font-mono text-[10px] tracking-widest text-aprilia-red uppercase">RAPPORT POIDS / PUISSANCE</p>
+                        <span class="font-mono text-[10px] text-zinc-500">#03</span>
+                    </div>
                     <p class="font-racing italic font-bold text-lg text-white uppercase mt-1">159 kg / 47,6 ch</p>
                     <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Homologation A2 à la limite réglementaire des 35 kW pour un comportement digne d'une pistarde.</p>
                 </div>
@@ -822,18 +994,18 @@
         </div>
     </section>
 
-    <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+    <div class="racing-curb"></div>
 
     <!-- ==================== SECTION 03 : FICHE TECHNIQUE INTERACTIVE ==================== -->
     <section id="specs" class="scroll-mt-16 sm:scroll-mt-20 relative py-16 sm:py-28 bg-aprilia-dark border-b border-white/10 overflow-hidden">
-        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-aprilia-red/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-aprilia-red/12 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12 reveal-on-scroll">
                 <div>
                     <p class="font-racing italic font-bold text-xs tracking-[0.25em] text-aprilia-red uppercase mb-2">02 // FICHE TECHNIQUE</p>
                     <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.85)]">
-                        DONNÉES <span class="text-aprilia-red">TECHNIQUES</span> & RESSENTI
+                        DONNÉES <span class="text-aprilia-red">TECHNIQUES</span> &amp; RESSENTI
                     </h2>
                 </div>
 
@@ -873,7 +1045,7 @@
                         <div class="space-y-4 sm:space-y-5 tabular-nums">
                             <div>
                                 <div class="flex justify-between text-xs font-racing italic font-bold uppercase mb-1.5">
-                                    <span class="text-zinc-300">Agilité & Mise sur l'angle</span>
+                                    <span class="text-zinc-300">Agilité &amp; Mise sur l'angle</span>
                                     <span class="text-aprilia-red">96%</span>
                                 </div>
                                 <div class="w-full h-2.5 rounded-full recessed-track p-0.5 overflow-hidden">
@@ -931,8 +1103,18 @@
                 <span class="w-2 h-6 bg-aprilia-red rounded-sm transform -skew-x-[20deg] shadow-[0_0_14px_rgba(225,6,0,0.65)]"></span>
                 <div>
                     <p class="font-racing italic font-bold text-lg uppercase tracking-wider text-white">Ma moto</p>
-                    <p class="text-xs text-zinc-500">Aprilia RS 457 GP Replica // Portfolio Personnel</p>
+                    <p class="text-xs text-zinc-500">Aprilia RS 457 GP Replica // Noale Factory DNA</p>
                 </div>
+            </div>
+
+            <!-- Signature Tricolore & DRL dans le footer -->
+            <div class="hidden md:flex items-center gap-3 text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
+                <span class="inline-flex gap-0.5">
+                    <span class="w-2.5 h-1.5 bg-emerald-600"></span>
+                    <span class="w-2.5 h-1.5 bg-white"></span>
+                    <span class="w-2.5 h-1.5 bg-aprilia-red"></span>
+                </span>
+                <span>BE A RACER // NOALE, ITALIA</span>
             </div>
 
             <a href="https://instagram.com/paulvictor.ig" target="_blank" rel="noopener noreferrer"
@@ -1000,6 +1182,55 @@
             }
         }
 
+        /* Synthèse sonore subtile du bicylindre 270° lors du Rev Test (Web Audio API) */
+        function playTwin270RevSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                const duration = 2.4;
+
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'triangle';
+
+                osc1.frequency.setValueAtTime(52, now);
+                osc1.frequency.exponentialRampToValueAtTime(195, now + 1.25);
+                osc1.frequency.exponentialRampToValueAtTime(64, now + duration);
+
+                osc2.frequency.setValueAtTime(104, now);
+                osc2.frequency.exponentialRampToValueAtTime(390, now + 1.25);
+                osc2.frequency.exponentialRampToValueAtTime(128, now + duration);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(280, now);
+                filter.frequency.exponentialRampToValueAtTime(1150, now + 1.2);
+                filter.frequency.exponentialRampToValueAtTime(320, now + duration);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.065, now + 0.18);
+                gain.gain.setValueAtTime(0.06, now + 1.25);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+                osc1.connect(filter);
+                osc2.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration);
+                osc2.stop(now + duration);
+            } catch (_) {
+                /* Silencieux si bloqué par le navigateur */
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
             try {
                 switchSpecTab('moteur');
@@ -1011,7 +1242,7 @@
                         setTimeout(function () {
                             ignitionOverlay.style.display = 'none';
                         }, 650);
-                    }, 500);
+                    }, 550);
                 }
 
                 // ==================== SEGMENTS DU COMPTE-TOURS RS 457 ====================
@@ -1146,13 +1377,14 @@
                     if (el) el.addEventListener('click', cycleAtcLevel);
                 });
 
-                // ==================== REV TEST ANIMATION ====================
+                // ==================== REV TEST ANIMATION + SON BICYLINDRE 270° ====================
                 let revTestStart = -99999;
                 const revTestDuration = 2600;
                 const revBtn = document.getElementById('rev-test-btn');
                 if (revBtn) {
                     revBtn.addEventListener('click', function () {
                         revTestStart = performance.now();
+                        playTwin270RevSound();
                     });
                 }
 
@@ -1326,8 +1558,7 @@
                     step1: document.getElementById('cinema-step-1'),
                     step2: document.getElementById('cinema-step-2'),
                     step3: document.getElementById('cinema-step-3'),
-                    cinemaDotBtns: document.querySelectorAll('.cinema-dot-btn'),
-                    galleryImgs: document.querySelectorAll('.parallax-gallery-img')
+                    cinemaDotBtns: document.querySelectorAll('.cinema-dot-btn')
                 };
 
                 els.cinemaDotBtns.forEach(function (btn) {
@@ -1402,7 +1633,7 @@
                     }
                     currentHeroProgress += (targetHeroProgress - currentHeroProgress) * 0.14;
 
-                    const bootT = clamp01((now - bootStart - 450) / 1400);
+                    const bootT = clamp01((now - bootStart - 500) / 1400);
                     const revT = (now - revTestStart) / revTestDuration;
                     let displayRpm, displaySpeed, displayGear;
 
@@ -1515,17 +1746,6 @@
                             });
                         }
                     }
-
-                    els.galleryImgs.forEach(function (img) {
-                        const parent = img.parentElement;
-                        if (!parent) return;
-                        const rect = parent.getBoundingClientRect();
-                        if (rect.top < window.innerHeight && rect.bottom > 0) {
-                            const viewRatio = (rect.top + rect.height * 0.5 - window.innerHeight * 0.5) / window.innerHeight;
-                            const offsetY = Math.max(-10, Math.min(10, viewRatio * -16));
-                            img.style.transform = 'translate3d(0, ' + offsetY.toFixed(1) + 'px, 0) scale(1.05)';
-                        }
-                    });
 
                     requestAnimationFrame(animateLoop);
                 }
