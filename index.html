@@ -134,8 +134,8 @@
             box-shadow:
                 inset 0 2px 1px rgba(255, 255, 255, 0.18),
                 inset 0 -3px 8px rgba(0, 0, 0, 0.95),
-                0 38px 90px -18px rgba(0, 0, 0, 0.98),
-                0 0 70px rgba(225, 6, 0, 0.2);
+                0 42px 100px -14px rgba(0, 0, 0, 0.98),
+                0 0 80px rgba(225, 6, 0, 0.18);
         }
 
         /* Dalle LCD TFT 5" avec matrice sous-pixels et traitement anti-reflet */
@@ -403,66 +403,28 @@
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION : COCKPIT TFT 5" + ROUTE DYNAMIQUE 3D ==================== -->
-    <section id="hero-tft-stage" class="relative min-h-[190vh] sm:min-h-[215vh] pt-16 sm:pt-20 bg-aprilia-black">
-        <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] flex flex-col justify-center py-3 sm:py-5 overflow-hidden tft-perspective-stage">
+    <!-- ==================== HERO SECTION : COCKPIT TFT 5" PUR SUR ROUTE BITUME & ARBRES 3D ==================== -->
+    <section id="hero-tft-stage" class="relative min-h-[195vh] sm:min-h-[220vh] pt-16 sm:pt-20 bg-aprilia-black">
+        <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] flex flex-col justify-center items-center py-4 sm:py-6 overflow-hidden tft-perspective-stage">
 
-            <!-- ARRIÈRE-PLAN CANVAS : ROUTE DYNAMIQUE 3D + ARBRES + EFFETS VITESSE & ACCÉLÉRATION -->
+            <!-- ARRIÈRE-PLAN CANVAS : ROUTE BITUME RÉALISTE + ARBRES BOTANIQUES + EFFETS VITESSE -->
             <canvas id="tft-road-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-            <!-- Vignette dynamique d'accélération & lisibilité cockpit -->
+            <!-- Vignette périphérique subtile d'accélération -->
             <div id="road-accel-vignette"
                  class="absolute inset-0 pointer-events-none z-[1] transition-opacity duration-150"
-                 style="background: radial-gradient(ellipse at center, transparent 42%, rgba(225,6,0,0.22) 86%, rgba(7,7,9,0.85) 100%); opacity: 0.25;">
+                 style="background: radial-gradient(ellipse at center, transparent 48%, rgba(225,6,0,0.18) 88%, rgba(7,7,9,0.78) 100%); opacity: 0.22;">
             </div>
-            <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-aprilia-black/85 via-aprilia-black/35 to-transparent pointer-events-none z-[1]"></div>
-            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-aprilia-black/90 via-aprilia-black/30 to-transparent pointer-events-none z-[1]"></div>
+            <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-aprilia-black/70 via-aprilia-black/25 to-transparent pointer-events-none z-[1]"></div>
+            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-aprilia-black/85 via-aprilia-black/25 to-transparent pointer-events-none z-[1]"></div>
 
-            <!-- Filigrane en parallaxe subtil au-dessus de l'horizon -->
-            <div id="hero-watermark" class="absolute inset-x-0 top-[44%] -translate-y-1/2 text-center font-racing italic font-bold text-[88px] xs:text-[115px] sm:text-[210px] lg:text-[290px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.045)] select-none pointer-events-none z-[2] will-change-transform">
-                RS457
-            </div>
-
-            <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 w-full relative z-10 space-y-3 sm:space-y-4">
-
-                <!-- En-tête avec signature DRL Triple-LED Aprilia -->
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 opacity-0 animate-fade-up" style="animation-delay: 0.15s;">
-                    <div>
-                        <div class="flex items-center gap-2.5 mb-1">
-                            <svg class="w-16 h-4 aprilia-drl-glow" viewBox="0 0 130 28" fill="none" aria-hidden="true">
-                                <path d="M4 6 L34 22 L54 22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M126 6 L96 22 L76 22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M58 22 L65 12 L72 22" stroke="#E10600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="font-mono text-[10px] tracking-[0.26em] text-zinc-300 uppercase drop-shadow">NOALE FACTORY // #RSGP</span>
-                        </div>
-                        <h1 class="font-racing italic font-bold uppercase tracking-tight leading-[0.96] text-xl xs:text-2xl sm:text-4xl lg:text-5xl text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.95)]">
-                            <span class="text-zinc-400">//</span>
-                            <span class="bg-gradient-to-r from-white via-zinc-100 to-aprilia-red bg-clip-text text-transparent pr-1.5">APRILIA RS 457</span>
-                            <span class="inline-block align-middle ml-0.5 px-2 sm:px-2.5 py-0.5 rounded-lg bg-aprilia-red text-white text-[10px] sm:text-sm tracking-[0.16em] transform -skew-x-12 shadow-[0_6px_22px_rgba(225,6,0,0.75)]">GP REPLICA</span>
-                        </h1>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="cycle-tft-mode-btn"
-                                class="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-aprilia-black/80 backdrop-blur-md hover:bg-white/10 border border-white/20 font-racing italic text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-100 transition-all cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.65)]">
-                            <span id="mode-btn-dot" class="w-2 h-2 rounded-full bg-aprilia-red shadow-[0_0_8px_#E10600]"></span>
-                            <span>Mode</span>
-                        </button>
-                        <button type="button" id="rev-test-btn"
-                                class="inline-flex items-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl bg-aprilia-red/90 hover:bg-aprilia-red border border-aprilia-red font-racing italic text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white transition-all cursor-pointer shadow-[0_8px_22px_rgba(225,6,0,0.45)] active:scale-95">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                            <span>Rev Test</span>
-                        </button>
-                    </div>
-                </div>
+            <!-- Conteneur centré sur l'écran TFT uniquement (aucun texte au-dessus) -->
+            <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 w-full relative z-10 mt-6 sm:mt-10">
 
                 <!-- ==================== VRAI BOÎTIER COMPTEUR TFT 5" APRILIA RS 457 ==================== -->
                 <div id="aprilia-tft-unit"
-                     class="tft-3d-body relative mx-auto w-full max-w-[860px] rounded-[24px] sm:rounded-[34px] rs457-tft-housing p-3 sm:p-5 border border-white/15 opacity-0 animate-fade-up will-change-transform"
-                     style="animation-delay: 0.28s;">
+                     class="tft-3d-body relative mx-auto w-full max-w-[880px] rounded-[24px] sm:rounded-[34px] rs457-tft-housing p-3 sm:p-5 border border-white/15 opacity-0 animate-fade-up will-change-transform"
+                     style="animation-delay: 0.22s;">
 
                     <!-- Halo Shift-Light projeté sur le haut du boîtier -->
                     <div id="tft-bezel-glow" class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-2/3 h-6 bg-aprilia-red/40 blur-xl rounded-full pointer-events-none transition-opacity duration-200"></div>
@@ -644,21 +606,28 @@
                         </div>
                     </div>
 
-                    <!-- Bordure Inférieure du Boîtier : Signature Aprilia + Boutons Commodo -->
-                    <div class="flex items-center justify-between gap-2 px-2 sm:px-5 pt-2.5 text-[9px] sm:text-[10px] font-mono text-zinc-400">
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="bezel-mode-btn" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 uppercase tracking-wider cursor-pointer transition-colors">
-                                [ MODE ]
+                    <!-- Bordure Inférieure du Boîtier : Boutons Commodo + Signature Aprilia -->
+                    <div class="flex items-center justify-between gap-2 px-1.5 sm:px-5 pt-2.5 text-[9px] sm:text-[10px] font-mono text-zinc-400">
+                        <div class="flex items-center gap-1.5 sm:gap-2">
+                            <button type="button" id="bezel-mode-btn" class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 uppercase tracking-wider cursor-pointer transition-colors">
+                                <span id="mode-btn-dot" class="w-1.5 h-1.5 rounded-full bg-aprilia-red shadow-[0_0_8px_#E10600]"></span>
+                                <span>MODE</span>
                             </button>
-                            <button type="button" id="bezel-atc-btn" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 uppercase tracking-wider cursor-pointer transition-colors">
-                                [ ATC +/- ]
+                            <button type="button" id="bezel-atc-btn" class="px-2 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 uppercase tracking-wider cursor-pointer transition-colors">
+                                ATC +/-
+                            </button>
+                            <button type="button" id="rev-test-btn" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-aprilia-red/90 hover:bg-aprilia-red border border-aprilia-red text-white font-bold uppercase tracking-wider cursor-pointer transition-all active:scale-95 shadow-[0_0_14px_rgba(225,6,0,0.4)]">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span>REV</span>
                             </button>
                         </div>
 
                         <span class="font-racing italic font-bold text-xs sm:text-sm tracking-[0.28em] text-zinc-300 uppercase">aprilia</span>
 
                         <a href="#showcase" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-aprilia-red uppercase tracking-wider transition-colors">
-                            <span class="hidden sm:inline">Accélérer (Scroll)</span>
+                            <span class="hidden sm:inline">Scroll</span>
                             <svg class="w-3.5 h-3.5 text-aprilia-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
                             </svg>
@@ -1094,7 +1063,7 @@
         </div>
     </footer>
 
-    <!-- ==================== SCRIPT INTERACTIF TFT RS 457, ROUTE 3D & CINÉMATIQUE ==================== -->
+    <!-- ==================== SCRIPT INTERACTIF TFT RS 457, ROUTE BITUME 3D & ARBRES ==================== -->
     <script>
         const specsData = {
             moteur: [
@@ -1261,7 +1230,6 @@
                         atc: '1',
                         abs: '1',
                         accentRgb: '225, 6, 0',
-                        accentHex: '#E10600',
                         pillClass: 'bg-aprilia-red text-white shadow-[0_0_16px_rgba(225,6,0,0.65)]',
                         gearBorder: 'bg-aprilia-red/12 border-aprilia-red/85 shadow-[0_0_24px_rgba(225,6,0,0.28)]',
                         tint: 'from-aprilia-red/[0.06] via-transparent to-transparent',
@@ -1273,7 +1241,6 @@
                         atc: '2',
                         abs: '2',
                         accentRgb: '16, 185, 129',
-                        accentHex: '#10B981',
                         pillClass: 'bg-emerald-500 text-black shadow-[0_0_16px_rgba(16,185,129,0.65)]',
                         gearBorder: 'bg-emerald-500/12 border-emerald-400/85 shadow-[0_0_24px_rgba(16,185,129,0.25)]',
                         tint: 'from-emerald-500/[0.06] via-transparent to-transparent',
@@ -1285,7 +1252,6 @@
                         atc: '3',
                         abs: '2',
                         accentRgb: '14, 165, 233',
-                        accentHex: '#0EA5E9',
                         pillClass: 'bg-sky-500 text-black shadow-[0_0_16px_rgba(14,165,233,0.65)]',
                         gearBorder: 'bg-sky-500/12 border-sky-400/85 shadow-[0_0_24px_rgba(14,165,233,0.25)]',
                         tint: 'from-sky-500/[0.06] via-transparent to-transparent',
@@ -1332,10 +1298,10 @@
                         tint.className = 'absolute inset-0 bg-gradient-to-br pointer-events-none transition-colors duration-500 ' + m.tint;
                     }
                     if (dot) {
-                        dot.className = 'w-2 h-2 rounded-full ' + m.dot;
+                        dot.className = 'w-1.5 h-1.5 rounded-full ' + m.dot;
                     }
                     if (accelVignette) {
-                        accelVignette.style.background = 'radial-gradient(ellipse at center, transparent 42%, rgba(' + m.accentRgb + ',0.22) 86%, rgba(7,7,9,0.85) 100%)';
+                        accelVignette.style.background = 'radial-gradient(ellipse at center, transparent 48%, rgba(' + m.accentRgb + ',0.18) 88%, rgba(7,7,9,0.78) 100%)';
                     }
                     applyAtcDisplay();
                 }
@@ -1345,7 +1311,7 @@
                     applyAtcDisplay();
                 }
 
-                ['tft-mode-pill', 'cycle-tft-mode-btn', 'bezel-mode-btn'].forEach(function (id) {
+                ['tft-mode-pill', 'bezel-mode-btn'].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) el.addEventListener('click', cycleTftMode);
                 });
@@ -1507,10 +1473,325 @@
                 window.addEventListener('resize', cacheSectionPositions, { passive: true });
                 window.addEventListener('scroll', updateScrollSpy, { passive: true });
 
-                // ==================== MOTEUR ROUTE DYNAMIQUE 3D + ARBRES + EFFETS VITESSE ====================
+                // ==================== UTILITAIRE MATH & GÉNÉRATEUR DE SPRITES BOTANIQUES ====================
+                function clamp01(val) {
+                    return Math.max(0, Math.min(1, val));
+                }
+
+                function createSeededRng(seed) {
+                    let s = seed % 2147483647;
+                    if (s <= 0) s += 2147483646;
+                    return function () {
+                        s = (s * 16807) % 2147483647;
+                        return (s - 1) / 2147483646;
+                    };
+                }
+
+                // Génère 6 sprites d'arbres réalistes + 2 buissons sur canvas hors-écran (côté droit = face route)
+                function buildBotanicalSprites() {
+                    const treeSprites = [];
+                    const bushSprites = [];
+
+                    function drawBarkTrunk(c, cx, baseY, topY, baseW, topW, lean, rng) {
+                        c.save();
+                        const trunkGrad = c.createLinearGradient(cx - baseW, 0, cx + baseW, 0);
+                        trunkGrad.addColorStop(0, '#120d0b');
+                        trunkGrad.addColorStop(0.55, '#261b16');
+                        trunkGrad.addColorStop(0.88, '#3d2d24');
+                        trunkGrad.addColorStop(1, '#4c3a2f');
+                        c.fillStyle = trunkGrad;
+
+                        c.beginPath();
+                        c.moveTo(cx - baseW * 0.72, baseY);
+                        c.quadraticCurveTo(cx - baseW * 0.42 + lean * 0.3, (baseY + topY) * 0.52, cx - topW * 0.5 + lean, topY);
+                        c.lineTo(cx + topW * 0.5 + lean, topY);
+                        c.quadraticCurveTo(cx + baseW * 0.44 + lean * 0.3, (baseY + topY) * 0.52, cx + baseW * 0.78, baseY);
+                        c.closePath();
+                        c.fill();
+
+                        // Empattement racinaire
+                        c.beginPath();
+                        c.moveTo(cx - baseW * 1.05, baseY);
+                        c.quadraticCurveTo(cx - baseW * 0.55, baseY - 12, cx - baseW * 0.35, baseY - 24);
+                        c.lineTo(cx + baseW * 0.4, baseY - 24);
+                        c.quadraticCurveTo(cx + baseW * 0.65, baseY - 11, cx + baseW * 1.15, baseY);
+                        c.closePath();
+                        c.fill();
+
+                        // Stries d'écorce
+                        c.strokeStyle = 'rgba(0, 0, 0, 0.38)';
+                        c.lineWidth = 1.2;
+                        for (let i = 0; i < 8; i++) {
+                            const f = (i - 3.5) / 7;
+                            c.beginPath();
+                            c.moveTo(cx + f * baseW * 0.85, baseY - rng() * 12);
+                            c.quadraticCurveTo(cx + f * baseW * 0.5 + lean * 0.4, (baseY + topY) * 0.5, cx + f * topW * 0.7 + lean, topY + rng() * 25);
+                            c.stroke();
+                        }
+                        c.restore();
+                    }
+
+                    function drawLeafCluster(c, x, y, rx, ry, color, alpha, rng) {
+                        c.save();
+                        c.globalAlpha = alpha;
+                        c.fillStyle = color;
+                        const lobes = 5 + Math.floor(rng() * 4);
+                        c.beginPath();
+                        for (let l = 0; l < lobes; l++) {
+                            const ang = (l / lobes) * Math.PI * 2 + rng() * 0.5;
+                            const dist = 0.25 + rng() * 0.55;
+                            const lx = x + Math.cos(ang) * rx * dist;
+                            const ly = y + Math.sin(ang) * ry * dist;
+                            const lr = (0.34 + rng() * 0.38) * ((rx + ry) * 0.5);
+                            c.moveTo(lx + lr, ly);
+                            c.arc(lx, ly, lr, 0, Math.PI * 2);
+                        }
+                        c.fill();
+                        c.restore();
+                    }
+
+                    // 1) Cyprès méditerranéens détaillés (2 variantes)
+                    for (let v = 0; v < 2; v++) {
+                        const cv = document.createElement('canvas');
+                        cv.width = 220;
+                        cv.height = 360;
+                        const c = cv.getContext('2d');
+                        const rng = createSeededRng(1047 + v * 91);
+                        const cx = 110;
+                        const baseY = 352;
+
+                        drawBarkTrunk(c, cx, baseY, 275, 11, 5, v === 0 ? -2 : 2, rng);
+
+                        // Corps dense en touffes organiques élancées
+                        for (let pass = 0; pass < 3; pass++) {
+                            const count = pass === 0 ? 75 : (pass === 1 ? 85 : 55);
+                            for (let i = 0; i < count; i++) {
+                                const hNorm = Math.pow(rng(), 0.92); // 0 = bas, 1 = cime
+                                const py = 302 - hNorm * 278;
+                                const envelope = Math.sin(Math.pow(hNorm, 0.72) * Math.PI) * (34 + v * 4) + (1 - hNorm) * 8;
+                                const spread = (rng() - 0.5) * 2 * envelope;
+                                const px = cx + spread + (pass === 2 ? envelope * 0.32 : 0);
+
+                                if (pass === 0) {
+                                    // Cœur d'ombre profond
+                                    drawLeafCluster(c, px - 2, py + 2, 11 + rng() * 7, 15 + rng() * 8, '#08130f', 0.9, rng);
+                                } else if (pass === 1) {
+                                    // Feuillage cyprès vert-sombre naturel
+                                    const col = rng() > 0.45 ? '#12261c' : '#183224';
+                                    drawLeafCluster(c, px, py, 9 + rng() * 6, 13 + rng() * 7, col, 0.85, rng);
+                                } else {
+                                    // Lumière rasante sur le côté droit (orienté route) et pointes supérieures
+                                    if (px > cx - 6) {
+                                        const col = rng() > 0.5 ? '#234734' : '#2c553f';
+                                        drawLeafCluster(c, px, py, 6 + rng() * 4, 9 + rng() * 5, col, 0.52, rng);
+                                    }
+                                }
+                            }
+                        }
+
+                        // Fine cime effilée
+                        c.fillStyle = '#14291e';
+                        c.beginPath();
+                        c.moveTo(cx, 10);
+                        c.lineTo(cx - 7, 46);
+                        c.lineTo(cx + 8, 46);
+                        c.closePath();
+                        c.fill();
+
+                        treeSprites.push({ canvas: cv, aspect: cv.width / cv.height, kind: 'cypress' });
+                    }
+
+                    // 2) Pins maritimes / Conifères à branches irrégulières (2 variantes)
+                    for (let v = 0; v < 2; v++) {
+                        const cv = document.createElement('canvas');
+                        cv.width = 300;
+                        cv.height = 360;
+                        const c = cv.getContext('2d');
+                        const rng = createSeededRng(3211 + v * 137);
+                        const cx = 150;
+                        const baseY = 352;
+                        const lean = v === 0 ? 5 : -4;
+
+                        drawBarkTrunk(c, cx, baseY, 64, 15, 4, lean, rng);
+
+                        // Branches primaires visibles sortant du tronc
+                        const tiers = 11;
+                        for (let t = 0; t < tiers; t++) {
+                            const frac = t / (tiers - 1); // 0 = bas, 1 = sommet
+                            const by = 278 - frac * 228;
+                            const maxReach = (1 - Math.pow(frac, 1.05)) * 96 + 18;
+                            const tx = cx + lean * frac;
+
+                            for (let dir = -1; dir <= 1; dir += 2) {
+                                const reach = maxReach * (0.76 + rng() * 0.34);
+                                const drop = (1 - frac) * 18 - 4 + (rng() - 0.5) * 10;
+                                const bx = tx + dir * reach;
+                                const byEnd = by + drop;
+
+                                // Branche boisée
+                                c.strokeStyle = dir > 0 ? '#2b1f19' : '#18110e';
+                                c.lineWidth = Math.max(1.5, (1 - frac) * 5.2);
+                                c.lineCap = 'round';
+                                c.beginPath();
+                                c.moveTo(tx, by);
+                                c.quadraticCurveTo(tx + dir * reach * 0.55, by + drop * 0.25 - 6, bx, byEnd);
+                                c.stroke();
+
+                                // Paquets d'aiguilles denses le long de la branche
+                                const tufts = 6 + Math.floor((1 - frac) * 6);
+                                for (let k = 0; k < tufts; k++) {
+                                    const u = (k + 0.3) / tufts;
+                                    const fx = tx + dir * reach * u + (rng() - 0.5) * 14;
+                                    const fy = by + drop * u - 5 + (rng() - 0.5) * 12;
+                                    const r = (10 + (1 - frac) * 11) * (0.75 + rng() * 0.45);
+
+                                    // Ombre sous la branche
+                                    drawLeafCluster(c, fx - 2, fy + 4, r * 1.1, r * 0.62, '#07110e', 0.92, rng);
+                                    // Corps d'aiguilles pin sombre
+                                    drawLeafCluster(c, fx, fy, r, r * 0.58, rng() > 0.5 ? '#10241b' : '#163023', 0.88, rng);
+
+                                    // Reflet lumineux sur le dessus et côté route (droit)
+                                    if (dir > 0 || u > 0.55) {
+                                        drawLeafCluster(c, fx + 3, fy - 3, r * 0.72, r * 0.4, dir > 0 ? '#274d39' : '#1d3b2c', 0.55, rng);
+                                    }
+
+                                    // Fines aiguilles en bordure pour casser la silhouette
+                                    c.strokeStyle = dir > 0 ? 'rgba(38, 76, 56, 0.7)' : 'rgba(18, 40, 29, 0.75)';
+                                    c.lineWidth = 1.1;
+                                    for (let n = 0; n < 5; n++) {
+                                        const na = -Math.PI + rng() * Math.PI * 2;
+                                        c.beginPath();
+                                        c.moveTo(fx, fy);
+                                        c.lineTo(fx + Math.cos(na) * r * 1.15, fy + Math.sin(na) * r * 0.75);
+                                        c.stroke();
+                                    }
+                                }
+                            }
+                        }
+
+                        treeSprites.push({ canvas: cv, aspect: cv.width / cv.height, kind: 'pine' });
+                    }
+
+                    // 3) Feuillus / Chênes majestueux de bord de route (2 variantes)
+                    for (let v = 0; v < 2; v++) {
+                        const cv = document.createElement('canvas');
+                        cv.width = 340;
+                        cv.height = 350;
+                        const c = cv.getContext('2d');
+                        const rng = createSeededRng(5923 + v * 211);
+                        const cx = 170;
+                        const baseY = 342;
+                        const lean = v === 0 ? -6 : 6;
+
+                        // Tronc massif + fourches principales
+                        drawBarkTrunk(c, cx, baseY, 178, 22, 11, lean, rng);
+
+                        const limbs = [
+                            { x: cx - 58, y: 122, w: 7 },
+                            { x: cx - 24, y: 92, w: 6.5 },
+                            { x: cx + 28, y: 88, w: 7 },
+                            { x: cx + 68, y: 128, w: 6.5 }
+                        ];
+
+                        limbs.forEach(function (limb) {
+                            c.strokeStyle = limb.x > cx ? '#32241d' : '#1b1310';
+                            c.lineWidth = limb.w;
+                            c.lineCap = 'round';
+                            c.beginPath();
+                            c.moveTo(cx + lean, 188);
+                            c.quadraticCurveTo((cx + limb.x) * 0.5, 152, limb.x, limb.y);
+                            c.stroke();
+
+                            // Rameaux secondaires
+                            c.lineWidth = limb.w * 0.45;
+                            c.beginPath();
+                            c.moveTo((cx + limb.x) * 0.5, 152);
+                            c.lineTo(limb.x + (rng() - 0.5) * 44, limb.y - 26);
+                            c.stroke();
+                        });
+
+                        // Couronne volumétrique composée de massifs feuillus
+                        const canopyCenters = [
+                            { x: cx - 68, y: 148, r: 52 },
+                            { x: cx - 42, y: 102, r: 56 },
+                            { x: cx + 4, y: 74, r: 58 },
+                            { x: cx + 52, y: 100, r: 58 },
+                            { x: cx + 76, y: 146, r: 50 },
+                            { x: cx - 10, y: 138, r: 54 },
+                            { x: cx + 28, y: 152, r: 48 }
+                        ];
+
+                        // Passe 1 : Volume d'ombre profond
+                        canopyCenters.forEach(function (cc) {
+                            for (let i = 0; i < 14; i++) {
+                                const a = rng() * Math.PI * 2;
+                                const d = rng() * cc.r * 0.72;
+                                drawLeafCluster(c, cc.x + Math.cos(a) * d - 3, cc.y + Math.sin(a) * d + 6, 18 + rng() * 14, 15 + rng() * 11, '#08120d', 0.92, rng);
+                            }
+                        });
+
+                        // Passe 2 : Feuillage médian riche
+                        canopyCenters.forEach(function (cc) {
+                            for (let i = 0; i < 20; i++) {
+                                const a = rng() * Math.PI * 2;
+                                const d = rng() * cc.r * 0.85;
+                                const col = rng() > 0.5 ? '#142a1d' : (rng() > 0.5 ? '#1c3726' : '#193221');
+                                drawLeafCluster(c, cc.x + Math.cos(a) * d, cc.y + Math.sin(a) * d, 13 + rng() * 11, 11 + rng() * 9, col, 0.84, rng);
+                            }
+                        });
+
+                        // Passe 3 : Touches de feuilles éclairées (haut + côté route droit)
+                        canopyCenters.forEach(function (cc) {
+                            for (let i = 0; i < 12; i++) {
+                                const a = -Math.PI * 0.85 + rng() * Math.PI * 1.15;
+                                const d = cc.r * (0.35 + rng() * 0.55);
+                                const lx = cc.x + Math.cos(a) * d + 6;
+                                const ly = cc.y + Math.sin(a) * d - 5;
+                                if (lx > cx - 35 || ly < 110) {
+                                    const col = lx > cx + 15 ? '#2d573d' : '#244732';
+                                    drawLeafCluster(c, lx, ly, 9 + rng() * 7, 8 + rng() * 6, col, 0.58, rng);
+                                }
+                            }
+                        });
+
+                        treeSprites.push({ canvas: cv, aspect: cv.width / cv.height, kind: 'oak' });
+                    }
+
+                    // 4) Buissons / Sous-bois de bord de route (2 variantes)
+                    for (let b = 0; b < 2; b++) {
+                        const cv = document.createElement('canvas');
+                        cv.width = 200;
+                        cv.height = 120;
+                        const c = cv.getContext('2d');
+                        const rng = createSeededRng(8817 + b * 67);
+
+                        for (let i = 0; i < 28; i++) {
+                            const x = 35 + rng() * 130;
+                            const y = 55 + rng() * 48;
+                            drawLeafCluster(c, x - 2, y + 3, 18 + rng() * 14, 13 + rng() * 9, '#08120e', 0.92, rng);
+                        }
+                        for (let i = 0; i < 32; i++) {
+                            const x = 38 + rng() * 124;
+                            const y = 44 + rng() * 52;
+                            const col = rng() > 0.5 ? '#152c1e' : '#1e3c29';
+                            drawLeafCluster(c, x, y, 14 + rng() * 11, 10 + rng() * 8, col, 0.85, rng);
+                        }
+                        for (let i = 0; i < 16; i++) {
+                            const x = 85 + rng() * 85;
+                            const y = 38 + rng() * 42;
+                            drawLeafCluster(c, x, y, 9 + rng() * 7, 7 + rng() * 5, '#2b523a', 0.52, rng);
+                        }
+                        bushSprites.push({ canvas: cv, aspect: cv.width / cv.height });
+                    }
+
+                    return { treeSprites: treeSprites, bushSprites: bushSprites };
+                }
+
+                // ==================== MOTEUR ROUTE BITUME 3D + ARBRES + EFFETS VITESSE ====================
                 const roadCanvas = document.getElementById('tft-road-canvas');
                 const roadCtx = roadCanvas ? roadCanvas.getContext('2d') : null;
                 const roadAccelVignette = document.getElementById('road-accel-vignette');
+                const botanicalBank = buildBotanicalSprites();
 
                 const roadState = {
                     width: 0,
@@ -1524,81 +1805,130 @@
                     lastScrollY: window.scrollY,
                     prevSpeed: 52,
                     trees: [],
+                    bushes: [],
+                    asphaltGrains: [],
+                    tarSeams: [],
                     streaks: [],
                     rainDrops: [],
                     stars: [],
                     stripZ: []
                 };
 
-                const ROAD_Z_MIN = 1.35;
-                const ROAD_Z_MAX = 115;
-                const ROAD_STRIPS = 52;
-                const CAM_HEIGHT = 1.48;
+                const ROAD_Z_MIN = 1.3;
+                const ROAD_Z_MAX = 118;
+                const ROAD_STRIPS = 64;
+                const CAM_HEIGHT = 1.46;
 
-                // Précalcul des tranches de profondeur en progression exponentielle
                 for (let s = 0; s <= ROAD_STRIPS; s++) {
-                    roadState.stripZ.push(ROAD_Z_MIN + (ROAD_Z_MAX - ROAD_Z_MIN) * Math.pow(s / ROAD_STRIPS, 2.25));
+                    roadState.stripZ.push(ROAD_Z_MIN + (ROAD_Z_MAX - ROAD_Z_MIN) * Math.pow(s / ROAD_STRIPS, 2.3));
                 }
 
-                function createTree(z, side, isOuter) {
-                    const typeRoll = Math.random();
-                    const type = typeRoll < 0.42 ? 0 : (typeRoll < 0.78 ? 1 : 2);
+                function createTreeEntity(z, side, isOuter) {
+                    const spriteIdx = Math.floor(Math.random() * botanicalBank.treeSprites.length);
+                    const sprite = botanicalBank.treeSprites[spriteIdx];
+                    let baseHeight;
+                    if (sprite.kind === 'cypress') {
+                        baseHeight = 9.5 + Math.random() * 4.5;
+                    } else if (sprite.kind === 'pine') {
+                        baseHeight = 8.4 + Math.random() * 4.2;
+                    } else {
+                        baseHeight = 7.4 + Math.random() * 3.8;
+                    }
                     return {
                         z: z,
                         side: side,
                         isOuter: isOuter,
-                        laneOffset: isOuter ? (11.5 + Math.random() * 14.5) : (6.5 + Math.random() * 4.2),
-                        height: type === 0 ? (8.2 + Math.random() * 4.8) : (6.5 + Math.random() * 4.6),
-                        width: type === 0 ? (2.1 + Math.random() * 0.9) : (3.2 + Math.random() * 1.9),
-                        type: type,
-                        shade: Math.random()
+                        spriteIdx: spriteIdx,
+                        laneOffset: isOuter ? (12.2 + Math.random() * 14.5) : (6.8 + Math.random() * 4.4),
+                        height: baseHeight * (isOuter ? 1.08 : 0.96),
+                        scaleX: 0.9 + Math.random() * 0.22
                     };
                 }
 
-                // Peuplement des arbres à gauche (-1) et à droite (+1) sur 2 profondeurs
-                const INNER_TREES_PER_SIDE = 24;
-                const OUTER_TREES_PER_SIDE = 14;
+                function createBushEntity(z, side) {
+                    return {
+                        z: z,
+                        side: side,
+                        spriteIdx: Math.floor(Math.random() * botanicalBank.bushSprites.length),
+                        laneOffset: 5.75 + Math.random() * 2.2,
+                        height: 1.15 + Math.random() * 1.1
+                    };
+                }
+
+                // Peuplement des arbres sur 2 profondeurs + buissons en bordure
+                const INNER_TREES_PER_SIDE = 22;
+                const OUTER_TREES_PER_SIDE = 15;
+                const BUSHES_PER_SIDE = 18;
+
                 for (let sideIdx = 0; sideIdx < 2; sideIdx++) {
                     const side = sideIdx === 0 ? -1 : 1;
                     for (let i = 0; i < INNER_TREES_PER_SIDE; i++) {
-                        const z = ROAD_Z_MIN + ((i + Math.random() * 0.75) / INNER_TREES_PER_SIDE) * (ROAD_Z_MAX - ROAD_Z_MIN);
-                        roadState.trees.push(createTree(z, side, false));
+                        const z = ROAD_Z_MIN + ((i + Math.random() * 0.72) / INNER_TREES_PER_SIDE) * (ROAD_Z_MAX - ROAD_Z_MIN);
+                        roadState.trees.push(createTreeEntity(z, side, false));
                     }
                     for (let j = 0; j < OUTER_TREES_PER_SIDE; j++) {
-                        const z = ROAD_Z_MIN + ((j + Math.random() * 0.8) / OUTER_TREES_PER_SIDE) * (ROAD_Z_MAX - ROAD_Z_MIN);
-                        roadState.trees.push(createTree(z, side, true));
+                        const z = ROAD_Z_MIN + ((j + Math.random() * 0.78) / OUTER_TREES_PER_SIDE) * (ROAD_Z_MAX - ROAD_Z_MIN);
+                        roadState.trees.push(createTreeEntity(z, side, true));
+                    }
+                    for (let b = 0; b < BUSHES_PER_SIDE; b++) {
+                        const z = ROAD_Z_MIN + ((b + Math.random() * 0.85) / BUSHES_PER_SIDE) * (ROAD_Z_MAX * 0.78 - ROAD_Z_MIN);
+                        roadState.bushes.push(createBushEntity(z, side));
                     }
                 }
 
-                // Traînées de vitesse radiales (Warp Streaks)
-                for (let k = 0; k < 44; k++) {
+                // Particules de granulat bitume (aspect grain d'asphalte réel en mouvement)
+                const GRAIN_Z_MAX = 46;
+                for (let g = 0; g < 170; g++) {
+                    roadState.asphaltGrains.push({
+                        x: (Math.random() - 0.5) * 8.6,
+                        z: ROAD_Z_MIN + Math.random() * (GRAIN_Z_MAX - ROAD_Z_MIN),
+                        size: 0.04 + Math.random() * 0.11,
+                        bright: Math.random() > 0.42
+                    });
+                }
+
+                // Raccords de goudron / fissures de bitume longitudinaux & patchs d'enrobé
+                const SEAM_Z_MAX = 62;
+                for (let s = 0; s < 20; s++) {
+                    roadState.tarSeams.push({
+                        x: (Math.random() - 0.5) * 7.2,
+                        z: ROAD_Z_MIN + Math.random() * (SEAM_Z_MAX - ROAD_Z_MIN),
+                        len: 2.2 + Math.random() * 5.2,
+                        drift: (Math.random() - 0.5) * 0.45,
+                        isPatch: Math.random() > 0.72,
+                        patchW: 0.7 + Math.random() * 1.1
+                    });
+                }
+
+                // Traînées de vitesse radiales (subtiles en croisière, intenses en accélération)
+                for (let k = 0; k < 38; k++) {
                     roadState.streaks.push({
                         angle: Math.random() * Math.PI * 2,
-                        dist: 0.14 + Math.random() * 0.85,
-                        speed: 0.9 + Math.random() * 1.5,
-                        len: 0.05 + Math.random() * 0.14,
-                        width: 0.8 + Math.random() * 1.6,
+                        dist: 0.16 + Math.random() * 0.85,
+                        speed: 0.75 + Math.random() * 1.25,
+                        len: 0.04 + Math.random() * 0.12,
+                        width: 0.8 + Math.random() * 1.4,
                         colorType: Math.random()
                     });
                 }
 
-                // Gouttes de pluie (actives en mode RAIN)
-                for (let r = 0; r < 65; r++) {
+                // Gouttes de pluie (mode RAIN)
+                for (let r = 0; r < 68; r++) {
                     roadState.rainDrops.push({
                         x: Math.random(),
                         y: Math.random(),
                         len: 14 + Math.random() * 24,
-                        speed: 1.1 + Math.random() * 1.2
+                        speed: 1.0 + Math.random() * 1.1
                     });
                 }
 
-                // Étoiles subtiles dans le ciel nocturne
-                for (let st = 0; st < 36; st++) {
+                // Étoiles nocturnes subtiles
+                for (let st = 0; st < 40; st++) {
                     roadState.stars.push({
                         x: Math.random(),
-                        y: Math.random() * 0.36,
-                        size: 0.6 + Math.random() * 1.2,
-                        alpha: 0.15 + Math.random() * 0.45
+                        y: Math.random() * 0.34,
+                        size: 0.6 + Math.random() * 1.15,
+                        alpha: 0.14 + Math.random() * 0.42
                     });
                 }
 
@@ -1619,7 +1949,7 @@
 
                 function projectRoad(worldX, worldY, z, vpX, vpY, fovScale, curveStrength) {
                     const invZ = 1 / z;
-                    const curveShift = curveStrength * z * z * 0.0023;
+                    const curveShift = curveStrength * z * z * 0.0021;
                     return {
                         x: vpX + (worldX + curveShift) * fovScale * invZ,
                         y: vpY + (CAM_HEIGHT - worldY) * fovScale * invZ,
@@ -1627,132 +1957,68 @@
                     };
                 }
 
-                function drawTree(ctx, tree, vpX, vpY, fovScale, curveStrength, accentRgb, speedNorm, accelLevel) {
+                function drawBotanicalObject(ctx, item, sprite, isTree, vpX, vpY, fovScale, curveStrength, accentRgb, speedNorm, accelLevel) {
                     const W = roadState.width;
-                    const pt = projectRoad(tree.side * tree.laneOffset, 0, tree.z, vpX, vpY, fovScale, curveStrength);
-                    const h = tree.height * pt.scale;
-                    const w = tree.width * pt.scale;
+                    const pt = projectRoad(item.side * item.laneOffset, 0, item.z, vpX, vpY, fovScale, curveStrength);
+                    const drawH = item.height * pt.scale;
+                    const drawW = drawH * sprite.aspect * (item.scaleX || 1);
 
-                    if (h < 2 || pt.x + w * 1.6 < 0 || pt.x - w * 1.6 > W) return;
+                    if (drawH < 3 || pt.x + drawW * 0.8 < 0 || pt.x - drawW * 0.8 > W) return;
 
-                    const fog = clamp01((tree.z - 16) / (ROAD_Z_MAX - 16));
-                    const alpha = Math.max(0, 1 - Math.pow(fog, 1.35));
-                    if (alpha < 0.02) return;
+                    const fog = clamp01((item.z - 18) / (ROAD_Z_MAX - 18));
+                    const alpha = Math.max(0, 1 - Math.pow(fog, 1.45));
+                    if (alpha < 0.025) return;
 
                     const baseX = pt.x;
-                    const baseY = pt.y;
-
-                    // Flou cinétique directionnel sur les arbres proches à haute vitesse
-                    const blurFactor = (speedNorm * 0.55 + accelLevel * 0.75);
-                    if (blurFactor > 0.3 && tree.z < 30) {
-                        const dx = (baseX - vpX) * 0.055 * blurFactor;
-                        const dy = (baseY - vpY) * 0.03 * blurFactor;
-                        ctx.save();
-                        ctx.globalAlpha = alpha * 0.22 * blurFactor;
-                        ctx.fillStyle = '#091412';
-                        ctx.beginPath();
-                        ctx.moveTo(baseX + dx, baseY + dy - h * 0.96);
-                        ctx.lineTo(baseX + dx - w * 0.55, baseY + dy - h * 0.14);
-                        ctx.lineTo(baseX + dx + w * 0.55, baseY + dy - h * 0.14);
-                        ctx.closePath();
-                        ctx.fill();
-                        ctx.restore();
-                    }
+                    const baseY = pt.y + (isTree ? drawH * 0.02 : drawH * 0.06);
 
                     ctx.save();
                     ctx.globalAlpha = alpha;
 
-                    // Ombre au sol
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+                    // Ombre d'ancrage douce au sol
+                    ctx.fillStyle = 'rgba(0, 0, 0, ' + (isTree ? '0.46' : '0.35') + ')';
                     ctx.beginPath();
-                    ctx.ellipse(baseX, baseY, w * 0.45, Math.max(1.2, h * 0.045), 0, 0, Math.PI * 2);
+                    ctx.ellipse(baseX, pt.y, drawW * 0.34, Math.max(1.4, drawH * 0.042), 0, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Tronc
-                    const trunkW = Math.max(1.2, w * 0.14);
-                    const trunkH = h * 0.26;
-                    ctx.fillStyle = 'rgb(' + Math.round(22 - fog * 10) + ',' + Math.round(16 - fog * 7) + ',' + Math.round(18 - fog * 6) + ')';
-                    ctx.fillRect(baseX - trunkW * 0.5, baseY - trunkH, trunkW, trunkH);
+                    // Orientation : côté droit du sprite est éclairé (face route) -> miroir si arbre à droite (+1)
+                    const flipX = item.side > 0 ? -1 : 1;
 
-                    // Teinte feuillage nocturne fondue dans la brume
-                    const gBase = Math.round((24 + tree.shade * 16) * (1 - fog * 0.55));
-                    const rBase = Math.round((10 + tree.shade * 6) * (1 - fog * 0.35));
-                    const bBase = Math.round((20 + tree.shade * 10) * (1 - fog * 0.35));
-                    const foliageColor = 'rgb(' + rBase + ',' + gBase + ',' + bBase + ')';
+                    // Léger flou cinétique directionnel sur les arbres très proches en forte accélération
+                    const blurPower = speedNorm * 0.35 + accelLevel * 0.65;
+                    if (isTree && blurPower > 0.32 && item.z < 22) {
+                        const dx = (baseX - vpX) * 0.042 * blurPower;
+                        const dy = (baseY - vpY) * 0.022 * blurPower;
+                        ctx.save();
+                        ctx.globalAlpha = alpha * 0.22 * blurPower;
+                        ctx.translate(baseX + dx, baseY + dy);
+                        ctx.scale(flipX, 1);
+                        ctx.drawImage(sprite.canvas, -drawW * 0.5, -drawH, drawW, drawH);
+                        ctx.restore();
+                    }
 
-                    // Reflet lumineux sur le bord orienté vers la route (phares + ambiance mode)
-                    const rimStrength = (1 - fog) * (0.16 + (tree.isOuter ? 0 : 0.22) + accelLevel * 0.15);
-                    const rimSide = -tree.side; // Côté qui fait face à la route
+                    // Rendu principal du sprite botanique haute définition
+                    ctx.save();
+                    ctx.translate(baseX, baseY);
+                    ctx.scale(flipX, 1);
+                    ctx.drawImage(sprite.canvas, -drawW * 0.5, -drawH, drawW, drawH);
+                    ctx.restore();
 
-                    ctx.fillStyle = foliageColor;
-
-                    if (tree.type === 0) {
-                        // Cyprès italien élancé (clin d'œil Noale)
-                        for (let tier = 0; tier < 4; tier++) {
-                            const tRatio = tier / 4;
-                            const tierBottom = baseY - h * (0.16 + tRatio * 0.58);
-                            const tierTop = baseY - h * (0.45 + tRatio * 0.55);
-                            const tierHalfW = w * (0.48 - tRatio * 0.09);
-
-                            ctx.beginPath();
-                            ctx.moveTo(baseX, tierTop);
-                            ctx.lineTo(baseX - tierHalfW, tierBottom);
-                            ctx.lineTo(baseX + tierHalfW, tierBottom);
-                            ctx.closePath();
-                            ctx.fill();
-
-                            // Liseré lumineux côté route
-                            if (rimStrength > 0.04) {
-                                ctx.strokeStyle = 'rgba(' + accentRgb + ',' + (rimStrength * 0.65).toFixed(3) + ')';
-                                ctx.lineWidth = Math.max(1, pt.scale * 0.08);
-                                ctx.beginPath();
-                                ctx.moveTo(baseX, tierTop);
-                                ctx.lineTo(baseX + rimSide * tierHalfW, tierBottom);
-                                ctx.stroke();
-                            }
-                        }
-                    } else if (tree.type === 1) {
-                        // Pin / Sapin conique à 3 étages larges
-                        for (let tier = 0; tier < 3; tier++) {
-                            const tRatio = tier / 3;
-                            const tierBottom = baseY - h * (0.2 + tRatio * 0.48);
-                            const tierTop = baseY - h * (0.56 + tRatio * 0.44);
-                            const tierHalfW = w * (0.64 - tRatio * 0.16);
-
-                            ctx.beginPath();
-                            ctx.moveTo(baseX, tierTop);
-                            ctx.lineTo(baseX - tierHalfW, tierBottom);
-                            ctx.lineTo(baseX + tierHalfW, tierBottom);
-                            ctx.closePath();
-                            ctx.fill();
-
-                            if (rimStrength > 0.04) {
-                                ctx.fillStyle = 'rgba(210, 230, 255,' + (rimStrength * 0.22).toFixed(3) + ')';
-                                ctx.beginPath();
-                                ctx.moveTo(baseX, tierTop);
-                                ctx.lineTo(baseX + rimSide * tierHalfW, tierBottom);
-                                ctx.lineTo(baseX + rimSide * tierHalfW * 0.45, tierBottom);
-                                ctx.closePath();
-                                ctx.fill();
-                                ctx.fillStyle = foliageColor;
-                            }
-                        }
-                    } else {
-                        // Feuillu dense de bord de route
-                        const rMain = w * 0.46;
-                        const cy = baseY - h * 0.56;
+                    // Lueur rasante des phares + teinte mode sur les arbres proches bordant la route
+                    if (isTree && !item.isOuter && item.z < 36) {
+                        const proximity = 1 - item.z / 36;
+                        const rimX = baseX - item.side * drawW * 0.16;
+                        const rimY = baseY - drawH * 0.42;
+                        const rimR = drawH * 0.42;
+                        const rimGrad = ctx.createRadialGradient(rimX, rimY, 2, rimX, rimY, rimR);
+                        rimGrad.addColorStop(0, 'rgba(235, 242, 255, ' + (proximity * (0.11 + accelLevel * 0.07)).toFixed(3) + ')');
+                        rimGrad.addColorStop(0.5, 'rgba(' + accentRgb + ', ' + (proximity * 0.065).toFixed(3) + ')');
+                        rimGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.fillStyle = rimGrad;
                         ctx.beginPath();
-                        ctx.arc(baseX, cy - rMain * 0.28, rMain * 0.85, 0, Math.PI * 2);
-                        ctx.arc(baseX - rMain * 0.58, cy + rMain * 0.12, rMain * 0.72, 0, Math.PI * 2);
-                        ctx.arc(baseX + rMain * 0.58, cy + rMain * 0.12, rMain * 0.72, 0, Math.PI * 2);
+                        ctx.arc(rimX, rimY, rimR, 0, Math.PI * 2);
                         ctx.fill();
-
-                        if (rimStrength > 0.04) {
-                            ctx.fillStyle = 'rgba(' + accentRgb + ',' + (rimStrength * 0.3).toFixed(3) + ')';
-                            ctx.beginPath();
-                            ctx.arc(baseX + rimSide * rMain * 0.42, cy, rMain * 0.48, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
                     }
 
                     ctx.restore();
@@ -1761,7 +2027,6 @@
                 function renderDynamicRoad(now, dt, displaySpeed, displayRpm, modeIdx) {
                     if (!roadCtx || !roadCanvas || !roadState.width || !roadState.height) return;
 
-                    // Mise en pause du rendu canvas si la section Hero est hors écran
                     if (els.heroStage) {
                         const heroRect = els.heroStage.getBoundingClientRect();
                         if (heroRect.bottom < -100) return;
@@ -1771,101 +2036,108 @@
                     const H = roadState.height;
                     const activeMode = tftModes[modeIdx] || tftModes[0];
                     const accentRgb = activeMode.accentRgb;
+                    const isRain = modeIdx === 2;
 
-                    // 1. Calcul de l'impulsion d'accélération liée au scroll et au régime moteur
+                    // 1. Calcul vitesse & accélération réalistes (défilement assagi)
                     const currentScrollY = window.scrollY;
                     const scrollDelta = currentScrollY - roadState.lastScrollY;
                     roadState.lastScrollY = currentScrollY;
 
-                    const scrollVelocity = scrollDelta / dt; // px/s
-                    const speedDeriv = (displaySpeed - roadState.prevSpeed) / dt; // km/h per s
+                    const scrollVelocity = scrollDelta / dt;
+                    const speedDeriv = (displaySpeed - roadState.prevSpeed) / dt;
                     roadState.prevSpeed = displaySpeed;
 
-                    // Boost vitesse & sensation d'accélération lors du scroll vers le bas
                     const targetScrollBoost = scrollDelta > 0
-                        ? Math.min(95, scrollVelocity * 0.045)
-                        : Math.max(-28, scrollVelocity * 0.025);
-                    roadState.scrollBoostKmh += (targetScrollBoost - roadState.scrollBoostKmh) * Math.min(1, dt * 8.5);
+                        ? Math.min(52, scrollVelocity * 0.022)
+                        : Math.max(-20, scrollVelocity * 0.015);
+                    roadState.scrollBoostKmh += (targetScrollBoost - roadState.scrollBoostKmh) * Math.min(1, dt * 6.0);
 
-                    const effectiveSpeedKmh = Math.max(24, displaySpeed + roadState.scrollBoostKmh);
-                    const speedNorm = clamp01((effectiveSpeedKmh - 45) / 185);
+                    const effectiveSpeedKmh = Math.max(22, displaySpeed + roadState.scrollBoostKmh);
+                    const speedNorm = clamp01((effectiveSpeedKmh - 48) / 175);
                     const rpmNorm = clamp01((displayRpm - 3000) / 8500);
 
-                    // Intensité d'accélération (0..1)
                     const rawAccel = clamp01(
-                        Math.max(0, scrollVelocity / 1600) * 0.9 +
-                        Math.max(0, speedDeriv / 120) * 0.75 +
-                        speedNorm * 0.35
+                        Math.max(0, scrollVelocity / 1900) * 0.85 +
+                        Math.max(0, speedDeriv / 130) * 0.7 +
+                        speedNorm * 0.25
                     );
-                    roadState.accelLevel += (rawAccel - roadState.accelLevel) * Math.min(1, dt * 6.5);
+                    roadState.accelLevel += (rawAccel - roadState.accelLevel) * Math.min(1, dt * 5.2);
 
-                    // Légère plongée au freinage si scroll vers le haut, cabrage à l'accélération vers le bas
                     const brakingFactor = scrollDelta < -2 ? clamp01(-scrollVelocity / 1800) : 0;
-                    const targetPitch = roadState.accelLevel * 24 - brakingFactor * 12;
-                    roadState.pitchOffset += (targetPitch - roadState.pitchOffset) * Math.min(1, dt * 7);
+                    const targetPitch = roadState.accelLevel * 18 - brakingFactor * 10;
+                    roadState.pitchOffset += (targetPitch - roadState.pitchOffset) * Math.min(1, dt * 6.0);
+                    roadState.fovWarp += (roadState.accelLevel - roadState.fovWarp) * Math.min(1, dt * 5.0);
 
-                    // Effet tunnel FOV à l'accélération
-                    roadState.fovWarp += (roadState.accelLevel - roadState.fovWarp) * Math.min(1, dt * 6);
-
-                    // Avancement sur la route (en mètres virtuels)
-                    const speedMps = (effectiveSpeedKmh / 3.6) * 1.45;
+                    // Vitesse d'avancement réaliste & posée (réduite pour savourer les détails bitume/arbres)
+                    const speedMps = (effectiveSpeedKmh / 3.6) * 0.48;
                     const dz = speedMps * dt;
                     roadState.distance += dz;
 
-                    // Courbe douce de route de montagne / circuit
+                    // Courbes progressives naturelles
                     const curveStrength =
-                        Math.sin(roadState.distance * 0.0042) * 0.85 +
-                        Math.sin(roadState.distance * 0.0017) * 0.55;
+                        Math.sin(roadState.distance * 0.0052) * 0.78 +
+                        Math.sin(roadState.distance * 0.0021) * 0.48;
 
-                    // Micro-vibration subtile à très haut régime
-                    const microVibY = rpmNorm > 0.72 ? (Math.sin(now * 0.065) * 1.1 * (rpmNorm - 0.72)) : 0;
+                    const microVibY = rpmNorm > 0.78 ? (Math.sin(now * 0.055) * 0.75 * (rpmNorm - 0.78)) : 0;
 
-                    const vpX = W * 0.5 + curveStrength * W * 0.055 - pointerOffsetX * W * 0.032;
-                    const vpY = H * 0.42 + roadState.pitchOffset - pointerOffsetY * H * 0.018 + microVibY;
-                    const fovScale = Math.min(W, H) * (0.9 - roadState.fovWarp * 0.14);
+                    const vpX = W * 0.5 + curveStrength * W * 0.052 - pointerOffsetX * W * 0.028;
+                    const vpY = H * 0.36 + roadState.pitchOffset - pointerOffsetY * H * 0.015 + microVibY;
+                    const fovScale = Math.min(W, H) * (0.93 - roadState.fovWarp * 0.11);
 
-                    // 2. CIEL NOCTURNE & HALO D'HORIZON
-                    const skyGrad = roadCtx.createLinearGradient(0, 0, 0, vpY + 25);
-                    skyGrad.addColorStop(0, '#040407');
-                    skyGrad.addColorStop(0.58, '#0b0a12');
-                    skyGrad.addColorStop(1, 'rgba(' + accentRgb + ', ' + (0.16 + roadState.accelLevel * 0.14).toFixed(3) + ')');
+                    // 2. CIEL CRÉPUSCULAIRE / NOCTURNE & HORIZON
+                    const skyGrad = roadCtx.createLinearGradient(0, 0, 0, vpY + 24);
+                    skyGrad.addColorStop(0, '#04050a');
+                    skyGrad.addColorStop(0.55, '#0b0e18');
+                    skyGrad.addColorStop(0.86, '#151520');
+                    skyGrad.addColorStop(1, 'rgba(' + accentRgb + ', ' + (0.14 + roadState.accelLevel * 0.12).toFixed(3) + ')');
                     roadCtx.fillStyle = skyGrad;
-                    roadCtx.fillRect(0, 0, W, vpY + 10);
+                    roadCtx.fillRect(0, 0, W, vpY + 12);
 
                     // Étoiles subtiles
                     roadCtx.fillStyle = '#FFFFFF';
                     for (let st = 0; st < roadState.stars.length; st++) {
                         const star = roadState.stars[st];
-                        roadCtx.globalAlpha = star.alpha * (0.7 + 0.3 * Math.sin(now * 0.002 + st));
+                        roadCtx.globalAlpha = star.alpha * (0.72 + 0.28 * Math.sin(now * 0.0018 + st));
                         roadCtx.fillRect(star.x * W, star.y * H, star.size, star.size);
                     }
                     roadCtx.globalAlpha = 1;
 
-                    // Halo lumineux au point de fuite
-                    const sunGlow = roadCtx.createRadialGradient(vpX, vpY, 4, vpX, vpY, W * 0.42);
-                    sunGlow.addColorStop(0, 'rgba(' + accentRgb + ', ' + (0.36 + roadState.accelLevel * 0.22).toFixed(3) + ')');
-                    sunGlow.addColorStop(0.38, 'rgba(109, 40, 217, 0.14)');
+                    // Lueur d'horizon au point de fuite
+                    const sunGlow = roadCtx.createRadialGradient(vpX, vpY, 6, vpX, vpY, W * 0.45);
+                    sunGlow.addColorStop(0, 'rgba(' + accentRgb + ', ' + (0.28 + roadState.accelLevel * 0.18).toFixed(3) + ')');
+                    sunGlow.addColorStop(0.42, 'rgba(109, 40, 217, 0.11)');
                     sunGlow.addColorStop(1, 'rgba(7, 7, 9, 0)');
                     roadCtx.fillStyle = sunGlow;
                     roadCtx.fillRect(0, 0, W, H);
 
-                    // Silhouette lointaine de collines / forêt à l'horizon
-                    roadCtx.fillStyle = '#090b10';
+                    // Double chaîne de collines boisées au loin
+                    roadCtx.fillStyle = '#0a0e13';
                     roadCtx.beginPath();
-                    roadCtx.moveTo(0, vpY + 4);
-                    const ridgeSteps = 18;
-                    for (let rs = 0; rs <= ridgeSteps; rs++) {
-                        const rx = (rs / ridgeSteps) * W;
-                        const wave = Math.sin(rs * 0.85 + curveStrength * 1.4) * 14 + Math.cos(rs * 1.9) * 8;
-                        roadCtx.lineTo(rx, vpY - 8 - Math.abs(wave));
+                    roadCtx.moveTo(0, vpY + 6);
+                    for (let rs = 0; rs <= 24; rs++) {
+                        const rx = (rs / 24) * W;
+                        const hHill = 12 + Math.abs(Math.sin(rs * 0.65 + curveStrength * 1.1) * 18 + Math.cos(rs * 1.55) * 9);
+                        roadCtx.lineTo(rx, vpY - hHill);
                     }
-                    roadCtx.lineTo(W, vpY + 4);
+                    roadCtx.lineTo(W, vpY + 6);
                     roadCtx.closePath();
                     roadCtx.fill();
 
-                    // 3. SOL & ROUTE EN PERSPECTIVE 3D (TRANCHE PAR TRANCHE DU FOND VERS LA CAMÉRA)
-                    const roadHalfW = 4.65;
-                    const curbOuterW = 5.25;
+                    roadCtx.fillStyle = '#070b0d';
+                    roadCtx.beginPath();
+                    roadCtx.moveTo(0, vpY + 6);
+                    for (let rs = 0; rs <= 36; rs++) {
+                        const rx = (rs / 36) * W;
+                        const canopyWave = 4 + Math.abs(Math.sin(rs * 1.7 + curveStrength * 2.0) * 8 + Math.sin(rs * 3.1) * 4);
+                        roadCtx.lineTo(rx, vpY - canopyWave);
+                    }
+                    roadCtx.lineTo(W, vpY + 6);
+                    roadCtx.closePath();
+                    roadCtx.fill();
+
+                    // 3. ROUTE BITUME EN PERSPECTIVE 3D
+                    const roadHalfW = 4.6;
+                    const gravelW = 5.45;
 
                     for (let i = ROAD_STRIPS - 1; i >= 0; i--) {
                         const zFar = roadState.stripZ[i + 1];
@@ -1876,44 +2148,42 @@
                         const pNearL = projectRoad(-roadHalfW, 0, zNear, vpX, vpY, fovScale, curveStrength);
                         const pNearR = projectRoad(roadHalfW, 0, zNear, vpX, vpY, fovScale, curveStrength);
 
-                        if (pNearL.y < vpY || pFarL.y > H + 40) continue;
+                        if (pNearL.y < vpY || pFarL.y > H + 35) continue;
 
-                        const segIndex = Math.floor((roadState.distance + zNear) / 6.2);
+                        const segIndex = Math.floor((roadState.distance + zNear) / 5.4);
                         const isAlt = ((segIndex % 2) + 2) % 2 === 0;
                         const fog = clamp01((zNear - 14) / (ROAD_Z_MAX - 14));
 
-                        // Accotements / Prairie nocturne de chaque côté
-                        roadCtx.fillStyle = isAlt ? '#080c0d' : '#0b1011';
+                        // Sol herbeux nocturne de chaque côté
+                        roadCtx.fillStyle = isAlt ? '#080e0b' : '#0a120e';
                         roadCtx.fillRect(0, pFarL.y, W, Math.max(1, pNearL.y - pFarL.y + 1));
 
-                        // Vibreurs / Bordures de piste rouge & gris-blanc
-                        const pFarCurbL = projectRoad(-curbOuterW, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                        const pNearCurbL = projectRoad(-curbOuterW, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                        const pFarCurbR = projectRoad(curbOuterW, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                        const pNearCurbR = projectRoad(curbOuterW, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                        // Accotement gravillonné / terre stabilisée entre l'herbe et le bitume
+                        const pFarGravL = projectRoad(-gravelW, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                        const pNearGravL = projectRoad(-gravelW, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                        const pFarGravR = projectRoad(gravelW, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                        const pNearGravR = projectRoad(gravelW, 0, zNear, vpX, vpY, fovScale, curveStrength);
 
-                        roadCtx.fillStyle = isAlt
-                            ? 'rgba(' + accentRgb + ', ' + (0.78 * (1 - fog * 0.75)).toFixed(3) + ')'
-                            : 'rgba(220, 224, 232, ' + (0.28 * (1 - fog * 0.8)).toFixed(3) + ')';
-
+                        roadCtx.fillStyle = isAlt ? '#17171a' : '#1b1a1d';
                         roadCtx.beginPath();
-                        roadCtx.moveTo(pFarCurbL.x, pFarCurbL.y);
+                        roadCtx.moveTo(pFarGravL.x, pFarGravL.y);
                         roadCtx.lineTo(pFarL.x, pFarL.y);
                         roadCtx.lineTo(pNearL.x, pNearL.y);
-                        roadCtx.lineTo(pNearCurbL.x, pNearCurbL.y);
+                        roadCtx.lineTo(pNearGravL.x, pNearGravL.y);
                         roadCtx.closePath();
                         roadCtx.fill();
 
                         roadCtx.beginPath();
                         roadCtx.moveTo(pFarR.x, pFarR.y);
-                        roadCtx.lineTo(pFarCurbR.x, pFarCurbR.y);
-                        roadCtx.lineTo(pNearCurbR.x, pNearCurbR.y);
+                        roadCtx.lineTo(pFarGravR.x, pFarGravR.y);
+                        roadCtx.lineTo(pNearGravR.x, pNearGravR.y);
                         roadCtx.lineTo(pNearR.x, pNearR.y);
                         roadCtx.closePath();
                         roadCtx.fill();
 
-                        // Asphalte principal
-                        roadCtx.fillStyle = isAlt ? '#13141b' : '#171922';
+                        // Chaussée bitume principale avec nuance subtile d'enrobé
+                        const bitumenTone = isAlt ? (isRain ? '#11141c' : '#16171d') : (isRain ? '#141822' : '#191b22');
+                        roadCtx.fillStyle = bitumenTone;
                         roadCtx.beginPath();
                         roadCtx.moveTo(pFarL.x, pFarL.y);
                         roadCtx.lineTo(pFarR.x, pFarR.y);
@@ -1922,75 +2192,172 @@
                         roadCtx.closePath();
                         roadCtx.fill();
 
-                        // Lignes blanches latérales continues
-                        const lineAlpha = (1 - fog * 0.85) * 0.65;
-                        roadCtx.fillStyle = 'rgba(244, 244, 248, ' + lineAlpha.toFixed(3) + ')';
-
-                        const pFarEdgeL1 = projectRoad(-4.32, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                        const pFarEdgeL2 = projectRoad(-4.16, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                        const pNearEdgeL1 = projectRoad(-4.32, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                        const pNearEdgeL2 = projectRoad(-4.16, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                        roadCtx.beginPath();
-                        roadCtx.moveTo(pFarEdgeL1.x, pFarEdgeL1.y);
-                        roadCtx.lineTo(pFarEdgeL2.x, pFarEdgeL2.y);
-                        roadCtx.lineTo(pNearEdgeL2.x, pNearEdgeL2.y);
-                        roadCtx.lineTo(pNearEdgeL1.x, pNearEdgeL1.y);
-                        roadCtx.closePath();
-                        roadCtx.fill();
-
-                        const pFarEdgeR1 = projectRoad(4.16, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                        const pFarEdgeR2 = projectRoad(4.32, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                        const pNearEdgeR1 = projectRoad(4.16, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                        const pNearEdgeR2 = projectRoad(4.32, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                        roadCtx.beginPath();
-                        roadCtx.moveTo(pFarEdgeR1.x, pFarEdgeR1.y);
-                        roadCtx.lineTo(pFarEdgeR2.x, pFarEdgeR2.y);
-                        roadCtx.lineTo(pNearEdgeR2.x, pNearEdgeR2.y);
-                        roadCtx.lineTo(pNearEdgeR1.x, pNearEdgeR1.y);
-                        roadCtx.closePath();
-                        roadCtx.fill();
-
-                        // Ligne centrale discontinue
-                        if (isAlt) {
-                            const pFarC1 = projectRoad(-0.12, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                            const pFarC2 = projectRoad(0.12, 0, zFar, vpX, vpY, fovScale, curveStrength);
-                            const pNearC1 = projectRoad(-0.12, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                            const pNearC2 = projectRoad(0.12, 0, zNear, vpX, vpY, fovScale, curveStrength);
-                            roadCtx.fillStyle = 'rgba(255, 255, 255, ' + ((1 - fog * 0.85) * 0.85).toFixed(3) + ')';
+                        // Bandes de roulement (traces d'usure plus sombres où passent les pneus)
+                        const trackAlpha = (1 - fog * 0.85) * (isRain ? 0.34 : 0.24);
+                        roadCtx.fillStyle = 'rgba(5, 6, 9, ' + trackAlpha.toFixed(3) + ')';
+                        const tracks = [[-3.15, -1.55], [1.55, 3.15]];
+                        for (let tr = 0; tr < tracks.length; tr++) {
+                            const tFar1 = projectRoad(tracks[tr][0], 0, zFar, vpX, vpY, fovScale, curveStrength);
+                            const tFar2 = projectRoad(tracks[tr][1], 0, zFar, vpX, vpY, fovScale, curveStrength);
+                            const tNear1 = projectRoad(tracks[tr][0], 0, zNear, vpX, vpY, fovScale, curveStrength);
+                            const tNear2 = projectRoad(tracks[tr][1], 0, zNear, vpX, vpY, fovScale, curveStrength);
                             roadCtx.beginPath();
-                            roadCtx.moveTo(pFarC1.x, pFarC1.y);
-                            roadCtx.lineTo(pFarC2.x, pFarC2.y);
-                            roadCtx.lineTo(pNearC2.x, pNearC2.y);
-                            roadCtx.lineTo(pNearC1.x, pNearC1.y);
+                            roadCtx.moveTo(tFar1.x, tFar1.y);
+                            roadCtx.lineTo(tFar2.x, tFar2.y);
+                            roadCtx.lineTo(tNear2.x, tNear2.y);
+                            roadCtx.lineTo(tNear1.x, tNear1.y);
+                            roadCtx.closePath();
+                            roadCtx.fill();
+                        }
+
+                        // Lignes blanches de rive continues (peinture routière légèrement patinée)
+                        const lineAlpha = (1 - fog * 0.86) * 0.72;
+                        roadCtx.fillStyle = 'rgba(235, 237, 242, ' + lineAlpha.toFixed(3) + ')';
+
+                        const eFarL1 = projectRoad(-4.35, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                        const eFarL2 = projectRoad(-4.18, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                        const eNearL1 = projectRoad(-4.35, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                        const eNearL2 = projectRoad(-4.18, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                        roadCtx.beginPath();
+                        roadCtx.moveTo(eFarL1.x, eFarL1.y);
+                        roadCtx.lineTo(eFarL2.x, eFarL2.y);
+                        roadCtx.lineTo(eNearL2.x, eNearL2.y);
+                        roadCtx.lineTo(eNearL1.x, eNearL1.y);
+                        roadCtx.closePath();
+                        roadCtx.fill();
+
+                        const eFarR1 = projectRoad(4.18, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                        const eFarR2 = projectRoad(4.35, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                        const eNearR1 = projectRoad(4.18, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                        const eNearR2 = projectRoad(4.35, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                        roadCtx.beginPath();
+                        roadCtx.moveTo(eFarR1.x, eFarR1.y);
+                        roadCtx.lineTo(eFarR2.x, eFarR2.y);
+                        roadCtx.lineTo(eNearR2.x, eNearR2.y);
+                        roadCtx.lineTo(eNearR1.x, eNearR1.y);
+                        roadCtx.closePath();
+                        roadCtx.fill();
+
+                        // Marquage axial discontinu
+                        const dashCycle = ((Math.floor((roadState.distance + zNear) / 4.8) % 3) + 3) % 3;
+                        if (dashCycle === 0) {
+                            const cFar1 = projectRoad(-0.11, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                            const cFar2 = projectRoad(0.11, 0, zFar, vpX, vpY, fovScale, curveStrength);
+                            const cNear1 = projectRoad(-0.11, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                            const cNear2 = projectRoad(0.11, 0, zNear, vpX, vpY, fovScale, curveStrength);
+                            roadCtx.fillStyle = 'rgba(246, 246, 250, ' + ((1 - fog * 0.88) * 0.82).toFixed(3) + ')';
+                            roadCtx.beginPath();
+                            roadCtx.moveTo(cFar1.x, cFar1.y);
+                            roadCtx.lineTo(cFar2.x, cFar2.y);
+                            roadCtx.lineTo(cNear2.x, cNear2.y);
+                            roadCtx.lineTo(cNear1.x, cNear1.y);
                             roadCtx.closePath();
                             roadCtx.fill();
                         }
                     }
 
-                    // Brume douce sur la jonction horizon/asphalte
-                    const horizonFog = roadCtx.createLinearGradient(0, vpY - 12, 0, vpY + H * 0.14);
-                    horizonFog.addColorStop(0, 'rgba(11, 10, 16, 0.96)');
-                    horizonFog.addColorStop(0.35, 'rgba(' + accentRgb + ', 0.09)');
-                    horizonFog.addColorStop(1, 'rgba(7, 7, 9, 0)');
-                    roadCtx.fillStyle = horizonFog;
-                    roadCtx.fillRect(0, vpY - 12, W, H * 0.16);
+                    // 4. DÉTAILS BITUME : FISSURES DE GOUDRON, PATCHS D'ENROBÉ & GRANULATS D'ASPHALTE
+                    for (let s = 0; s < roadState.tarSeams.length; s++) {
+                        const seam = roadState.tarSeams[s];
+                        seam.z -= dz;
+                        if (seam.z < ROAD_Z_MIN) {
+                            seam.z += (SEAM_Z_MAX - ROAD_Z_MIN);
+                            seam.x = (Math.random() - 0.5) * 7.2;
+                        }
+                        if (seam.z > SEAM_Z_MAX - 4) continue;
 
-                    // Faisceau phares Triple-LED projeté sur l'asphalte
-                    const beamGrad = roadCtx.createRadialGradient(W * 0.5, H * 0.96, 15, vpX, vpY + H * 0.25, H * 0.55);
-                    beamGrad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.14 + speedNorm * 0.08).toFixed(3) + ')');
-                    beamGrad.addColorStop(0.55, 'rgba(' + accentRgb + ', 0.05)');
+                        const z2 = Math.min(SEAM_Z_MAX, seam.z + seam.len);
+                        const fade = clamp01(1 - (seam.z / SEAM_Z_MAX));
+
+                        if (seam.isPatch) {
+                            // Patch de réparation d'enrobé légèrement plus sombre
+                            const p1 = projectRoad(seam.x - seam.patchW * 0.5, 0, z2, vpX, vpY, fovScale, curveStrength);
+                            const p2 = projectRoad(seam.x + seam.patchW * 0.5, 0, z2, vpX, vpY, fovScale, curveStrength);
+                            const p3 = projectRoad(seam.x + seam.patchW * 0.5, 0, seam.z, vpX, vpY, fovScale, curveStrength);
+                            const p4 = projectRoad(seam.x - seam.patchW * 0.5, 0, seam.z, vpX, vpY, fovScale, curveStrength);
+                            roadCtx.fillStyle = 'rgba(8, 9, 13, ' + (fade * 0.42).toFixed(3) + ')';
+                            roadCtx.beginPath();
+                            roadCtx.moveTo(p1.x, p1.y);
+                            roadCtx.lineTo(p2.x, p2.y);
+                            roadCtx.lineTo(p3.x, p3.y);
+                            roadCtx.lineTo(p4.x, p4.y);
+                            roadCtx.closePath();
+                            roadCtx.fill();
+                        } else {
+                            // Joint de bitume noir brillant
+                            const sNear = projectRoad(seam.x, 0, seam.z, vpX, vpY, fovScale, curveStrength);
+                            const sFar = projectRoad(seam.x + seam.drift, 0, z2, vpX, vpY, fovScale, curveStrength);
+                            roadCtx.strokeStyle = 'rgba(5, 5, 8, ' + (fade * 0.58).toFixed(3) + ')';
+                            roadCtx.lineWidth = Math.max(0.8, sNear.scale * 0.045);
+                            roadCtx.beginPath();
+                            roadCtx.moveTo(sNear.x, sNear.y);
+                            roadCtx.lineTo(sFar.x, sFar.y);
+                            roadCtx.stroke();
+                        }
+                    }
+
+                    // Granulats minéraux / texture rugueuse du bitume
+                    for (let g = 0; g < roadState.asphaltGrains.length; g++) {
+                        const gr = roadState.asphaltGrains[g];
+                        gr.z -= dz;
+                        if (gr.z < ROAD_Z_MIN) {
+                            gr.z += (GRAIN_Z_MAX - ROAD_Z_MIN);
+                            gr.x = (Math.random() - 0.5) * 8.4;
+                        }
+                        const ptG = projectRoad(gr.x, 0, gr.z, vpX, vpY, fovScale, curveStrength);
+                        if (ptG.y > H || ptG.y < vpY + 4 || ptG.x < 0 || ptG.x > W) continue;
+
+                        const gFade = clamp01(1 - gr.z / GRAIN_Z_MAX);
+                        const gw = Math.max(1, gr.size * ptG.scale * 1.45);
+                        const gh = Math.max(0.8, gw * (0.42 + speedNorm * 0.85));
+
+                        if (gr.bright) {
+                            roadCtx.fillStyle = 'rgba(185, 192, 208, ' + (gFade * (isRain ? 0.24 : 0.16)).toFixed(3) + ')';
+                        } else {
+                            roadCtx.fillStyle = 'rgba(4, 4, 7, ' + (gFade * 0.34).toFixed(3) + ')';
+                        }
+                        roadCtx.fillRect(ptG.x, ptG.y, gw, gh);
+                    }
+
+                    // Plots réfléchissants (catadioptres incrustés sur l'axe central)
+                    const studSpacing = 14.4;
+                    const studOffset = studSpacing - (roadState.distance % studSpacing);
+                    for (let sz = 58; sz >= ROAD_Z_MIN; sz -= studSpacing) {
+                        const zStud = sz - (studSpacing - studOffset);
+                        if (zStud < ROAD_Z_MIN || zStud > 58) continue;
+                        const ptS = projectRoad(0, 0.02, zStud, vpX, vpY, fovScale, curveStrength);
+                        const sFade = clamp01(1 - zStud / 58);
+                        const sw = Math.max(1.5, 0.16 * ptS.scale);
+                        const sh = Math.max(1, 0.06 * ptS.scale);
+                        roadCtx.fillStyle = 'rgba(255, 245, 220, ' + (sFade * 0.78).toFixed(3) + ')';
+                        roadCtx.fillRect(ptS.x - sw * 0.5, ptS.y - sh * 0.5, sw, sh);
+                    }
+
+                    // Faisceau phares Triple-LED & reflet spéculaire sur le bitume
+                    const beamGrad = roadCtx.createRadialGradient(W * 0.5, H * 0.98, 20, vpX, vpY + H * 0.26, H * 0.62);
+                    beamGrad.addColorStop(0, 'rgba(245, 248, 255, ' + (isRain ? '0.22' : '0.15') + ')');
+                    beamGrad.addColorStop(0.45, 'rgba(210, 225, 255, ' + (isRain ? '0.1' : '0.055') + ')');
+                    beamGrad.addColorStop(0.78, 'rgba(' + accentRgb + ', 0.045)');
                     beamGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                     roadCtx.fillStyle = beamGrad;
                     roadCtx.beginPath();
-                    roadCtx.moveTo(W * 0.18, H);
-                    roadCtx.lineTo(vpX - W * 0.06, vpY + 6);
-                    roadCtx.lineTo(vpX + W * 0.06, vpY + 6);
-                    roadCtx.lineTo(W * 0.82, H);
+                    roadCtx.moveTo(W * 0.14, H);
+                    roadCtx.lineTo(vpX - W * 0.07, vpY + 4);
+                    roadCtx.lineTo(vpX + W * 0.07, vpY + 4);
+                    roadCtx.lineTo(W * 0.86, H);
                     roadCtx.closePath();
                     roadCtx.fill();
 
-                    // 4. BORNES RÉFLÉCHISSANTES EN BORD DE ROUTE
-                    const postSpacing = 14;
+                    // Brume atmosphérique douce à la jonction horizon / route
+                    const horizonFog = roadCtx.createLinearGradient(0, vpY - 14, 0, vpY + H * 0.15);
+                    horizonFog.addColorStop(0, 'rgba(11, 13, 20, 0.95)');
+                    horizonFog.addColorStop(0.35, 'rgba(' + accentRgb + ', 0.07)');
+                    horizonFog.addColorStop(1, 'rgba(7, 7, 9, 0)');
+                    roadCtx.fillStyle = horizonFog;
+                    roadCtx.fillRect(0, vpY - 14, W, H * 0.17);
+
+                    // 5. BORNES RÉFLÉCHISSANTES DE BORD DE ROUTE
+                    const postSpacing = 18;
                     const firstPostOffset = postSpacing - (roadState.distance % postSpacing);
                     for (let pz = ROAD_Z_MAX; pz >= ROAD_Z_MIN; pz -= postSpacing) {
                         const zPost = pz - (postSpacing - firstPostOffset);
@@ -2000,52 +2367,82 @@
                         if (alphaP < 0.08) continue;
 
                         for (let sSide = -1; sSide <= 1; sSide += 2) {
-                            const ptP = projectRoad(sSide * 5.55, 0, zPost, vpX, vpY, fovScale, curveStrength);
-                            const postH = 1.05 * ptP.scale;
-                            const postW = Math.max(1.2, 0.13 * ptP.scale);
+                            const ptP = projectRoad(sSide * 5.65, 0, zPost, vpX, vpY, fovScale, curveStrength);
+                            const postH = 1.0 * ptP.scale;
+                            const postW = Math.max(1.2, 0.12 * ptP.scale);
                             if (ptP.x < -20 || ptP.x > W + 20) continue;
 
-                            roadCtx.fillStyle = 'rgba(30, 32, 40, ' + alphaP.toFixed(2) + ')';
+                            roadCtx.fillStyle = 'rgba(34, 36, 44, ' + alphaP.toFixed(2) + ')';
                             roadCtx.fillRect(ptP.x - postW * 0.5, ptP.y - postH, postW, postH);
 
-                            // Catadioptre lumineux
                             const refH = Math.max(2, postH * 0.22);
                             roadCtx.fillStyle = sSide > 0
                                 ? 'rgba(' + accentRgb + ', ' + alphaP.toFixed(2) + ')'
                                 : 'rgba(255, 255, 255, ' + (alphaP * 0.9).toFixed(2) + ')';
-                            roadCtx.fillRect(ptP.x - postW * 0.55, ptP.y - postH * 0.85, postW * 1.1, refH);
+                            roadCtx.fillRect(ptP.x - postW * 0.58, ptP.y - postH * 0.85, postW * 1.16, refH);
                         }
                     }
 
-                    // 5. MISE À JOUR & RENDU DES ARBRES DE CHAQUE CÔTÉ (DU PLUS LOIN AU PLUS PROCHE)
+                    // 6. MISE À JOUR & RENDU DES ARBRES + BUISSONS (TRIÉS DU PLUS LOIN AU PLUS PROCHE)
                     for (let t = 0; t < roadState.trees.length; t++) {
                         const tree = roadState.trees[t];
                         tree.z -= dz;
                         if (tree.z < 1.05) {
                             tree.z += (ROAD_Z_MAX - 1.05);
                             tree.laneOffset = tree.isOuter
-                                ? (11.5 + Math.random() * 14.5)
-                                : (6.5 + Math.random() * 4.2);
-                            tree.height = tree.type === 0 ? (8.2 + Math.random() * 4.8) : (6.5 + Math.random() * 4.6);
+                                ? (12.2 + Math.random() * 14.5)
+                                : (6.8 + Math.random() * 4.4);
                         }
                     }
 
-                    roadState.trees.sort(function (a, b) { return b.z - a.z; });
-
-                    for (let t = 0; t < roadState.trees.length; t++) {
-                        drawTree(roadCtx, roadState.trees[t], vpX, vpY, fovScale, curveStrength, accentRgb, speedNorm, roadState.accelLevel);
+                    for (let b = 0; b < roadState.bushes.length; b++) {
+                        const bush = roadState.bushes[b];
+                        bush.z -= dz;
+                        if (bush.z < 1.1) {
+                            bush.z += (ROAD_Z_MAX * 0.78 - 1.1);
+                            bush.laneOffset = 5.75 + Math.random() * 2.2;
+                        }
                     }
 
-                    // 6. EFFET PLUIE DYNAMIQUE EN MODE RAIN
-                    if (modeIdx === 2) {
+                    const propsToDraw = [];
+                    for (let t = 0; t < roadState.trees.length; t++) {
+                        propsToDraw.push({ item: roadState.trees[t], isTree: true });
+                    }
+                    for (let b = 0; b < roadState.bushes.length; b++) {
+                        propsToDraw.push({ item: roadState.bushes[b], isTree: false });
+                    }
+                    propsToDraw.sort(function (a, b) { return b.item.z - a.item.z; });
+
+                    for (let pIdx = 0; pIdx < propsToDraw.length; pIdx++) {
+                        const entry = propsToDraw[pIdx];
+                        const sprite = entry.isTree
+                            ? botanicalBank.treeSprites[entry.item.spriteIdx]
+                            : botanicalBank.bushSprites[entry.item.spriteIdx];
+                        drawBotanicalObject(
+                            roadCtx,
+                            entry.item,
+                            sprite,
+                            entry.isTree,
+                            vpX,
+                            vpY,
+                            fovScale,
+                            curveStrength,
+                            accentRgb,
+                            speedNorm,
+                            roadState.accelLevel
+                        );
+                    }
+
+                    // 7. EFFET PLUIE EN MODE RAIN
+                    if (isRain) {
                         roadCtx.save();
-                        roadCtx.strokeStyle = 'rgba(125, 211, 252, 0.28)';
-                        roadCtx.lineWidth = 1.1;
+                        roadCtx.strokeStyle = 'rgba(148, 220, 255, 0.28)';
+                        roadCtx.lineWidth = 1.05;
                         roadCtx.beginPath();
                         for (let r = 0; r < roadState.rainDrops.length; r++) {
                             const drop = roadState.rainDrops[r];
-                            drop.y += dt * drop.speed * (1.2 + speedNorm);
-                            drop.x -= dt * 0.18;
+                            drop.y += dt * drop.speed * (1.0 + speedNorm * 0.7);
+                            drop.x -= dt * 0.14;
                             if (drop.y > 1.05) {
                                 drop.y = -0.05;
                                 drop.x = Math.random();
@@ -2054,43 +2451,43 @@
                             const rx = drop.x * W;
                             const ry = drop.y * H;
                             roadCtx.moveTo(rx, ry);
-                            roadCtx.lineTo(rx - 5, ry + drop.len);
+                            roadCtx.lineTo(rx - 4, ry + drop.len);
                         }
                         roadCtx.stroke();
                         roadCtx.restore();
                     }
 
-                    // 7. TRAÎNÉES DE VITESSE RADIALES (EFFET VITESSE + ACCÉLÉRATION)
-                    const streakIntensity = clamp01(speedNorm * 0.48 + roadState.accelLevel * 0.85);
+                    // 8. TRAÎNÉES DE VITESSE RADIALES (PROGRESSIVES LORS DE L'ACCÉLÉRATION)
+                    const streakIntensity = clamp01(Math.max(0, speedNorm - 0.22) * 0.55 + roadState.accelLevel * 0.85);
                     if (streakIntensity > 0.08) {
                         const maxRadius = Math.hypot(W, H) * 0.68;
                         roadCtx.save();
                         roadCtx.lineCap = 'round';
                         for (let k = 0; k < roadState.streaks.length; k++) {
                             const st = roadState.streaks[k];
-                            st.dist += dt * st.speed * (0.65 + speedNorm * 1.45 + roadState.accelLevel * 2.2);
+                            st.dist += dt * st.speed * (0.45 + speedNorm * 0.95 + roadState.accelLevel * 1.65);
                             if (st.dist > 1.18) {
-                                st.dist = 0.16 + Math.random() * 0.16;
+                                st.dist = 0.18 + Math.random() * 0.16;
                                 st.angle = Math.random() * Math.PI * 2;
                             }
 
                             const rStart = st.dist * maxRadius;
-                            const rEnd = (st.dist + st.len * (0.45 + streakIntensity * 1.35)) * maxRadius;
+                            const rEnd = (st.dist + st.len * (0.4 + streakIntensity * 1.15)) * maxRadius;
                             const x1 = vpX + Math.cos(st.angle) * rStart;
                             const y1 = vpY + Math.sin(st.angle) * rStart;
                             const x2 = vpX + Math.cos(st.angle) * rEnd;
                             const y2 = vpY + Math.sin(st.angle) * rEnd;
 
-                            const stAlpha = streakIntensity * clamp01((st.dist - 0.18) * 1.9) * (st.colorType > 0.65 ? 0.55 : 0.35);
+                            const stAlpha = streakIntensity * clamp01((st.dist - 0.22) * 1.8) * (st.colorType > 0.65 ? 0.45 : 0.28);
                             if (st.colorType > 0.72) {
                                 roadCtx.strokeStyle = 'rgba(' + accentRgb + ', ' + stAlpha.toFixed(3) + ')';
                             } else if (st.colorType > 0.45) {
                                 roadCtx.strokeStyle = 'rgba(255, 255, 255, ' + stAlpha.toFixed(3) + ')';
                             } else {
-                                roadCtx.strokeStyle = 'rgba(139, 92, 246, ' + (stAlpha * 0.8).toFixed(3) + ')';
+                                roadCtx.strokeStyle = 'rgba(139, 92, 246, ' + (stAlpha * 0.75).toFixed(3) + ')';
                             }
 
-                            roadCtx.lineWidth = st.width * (0.8 + roadState.accelLevel * 0.8);
+                            roadCtx.lineWidth = st.width * (0.75 + roadState.accelLevel * 0.7);
                             roadCtx.beginPath();
                             roadCtx.moveTo(x1, y1);
                             roadCtx.lineTo(x2, y2);
@@ -2099,9 +2496,8 @@
                         roadCtx.restore();
                     }
 
-                    // Intensité de la vignette périphérique d'accélération
                     if (roadAccelVignette) {
-                        roadAccelVignette.style.opacity = (0.18 + roadState.accelLevel * 0.65 + speedNorm * 0.17).toFixed(2);
+                        roadAccelVignette.style.opacity = (0.16 + roadState.accelLevel * 0.55 + speedNorm * 0.16).toFixed(2);
                     }
                 }
 
@@ -2112,7 +2508,6 @@
                     tftUnit: document.getElementById('aprilia-tft-unit'),
                     tftBezelGlow: document.getElementById('tft-bezel-glow'),
                     tftGlareLayer: document.getElementById('tft-glare-layer'),
-                    heroWatermark: document.getElementById('hero-watermark'),
                     tftSpeedVal: document.getElementById('tft-speed-val'),
                     tftRpmInline: document.getElementById('tft-rpm-inline'),
                     tftGearVal: document.getElementById('tft-gear-val'),
@@ -2151,10 +2546,6 @@
                 let currentCinemaProgress = 0;
                 const bootStart = performance.now();
                 let lastFrameTime = bootStart;
-
-                function clamp01(val) {
-                    return Math.max(0, Math.min(1, val));
-                }
 
                 function renderTachAndShiftLights(rpm, now) {
                     const ratio = clamp01(rpm / 12000);
@@ -2248,9 +2639,9 @@
                     renderDynamicRoad(now, dt, displaySpeed, displayRpm, currentModeIdx);
 
                     if (els.tftUnit && !isMobile) {
-                        const accelTilt = roadState.accelLevel * 2.5;
-                        const tiltX = (currentHeroProgress * 4.5 + accelTilt - pointerOffsetY * 2.2).toFixed(2);
-                        const tiltY = (pointerOffsetX * 3).toFixed(2);
+                        const accelTilt = roadState.accelLevel * 2.2;
+                        const tiltX = (currentHeroProgress * 4 + accelTilt - pointerOffsetY * 2.0).toFixed(2);
+                        const tiltY = (pointerOffsetX * 2.8).toFixed(2);
                         els.tftUnit.style.transform = 'rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
                     } else if (els.tftUnit) {
                         els.tftUnit.style.transform = '';
@@ -2259,9 +2650,6 @@
                     if (els.tftGlareLayer) {
                         const glareX = (-24 + currentHeroProgress * 46 + pointerOffsetX * 12).toFixed(1);
                         els.tftGlareLayer.style.transform = 'translate3d(' + glareX + '%, 0, 0)';
-                    }
-                    if (els.heroWatermark) {
-                        els.heroWatermark.style.transform = 'translate3d(0, calc(-50% + ' + (currentHeroProgress * 45 + roadState.pitchOffset * 0.5).toFixed(1) + 'px), 0)';
                     }
 
                     if (els.showcase) {
