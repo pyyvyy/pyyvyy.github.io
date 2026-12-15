@@ -27,9 +27,9 @@
                     },
                     colors: {
                         aprilia: {
-                            black: '#0A0A0C',
-                            dark: '#111115',
-                            charcoal: '#18181E',
+                            black: '#08080A',
+                            dark: '#0F0F13',
+                            charcoal: '#16161C',
                             red: '#E10600',
                             crimson: '#B80500',
                             purple: '#6D28D9',
@@ -67,23 +67,96 @@
     </script>
 
     <style>
-        /* Textures & jeux de lumières racing */
+        /* Textures, matériaux sportbike & profondeur 3D */
         html, body {
-            background-color: #0A0A0C;
+            background-color: #08080A;
             color: #F4F4F5;
             overflow-x: clip;
+        }
+
+        /* Tissage fibre de carbone diagonal */
+        .carbon-weave {
+            background-color: #131318;
+            background-image:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.45) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.45) 75%);
+            background-size: 12px 12px;
+            background-position: 0 0, 0 6px, 6px -6px, -6px 0;
         }
 
         .carbon-pattern {
             background-image:
                 radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
-                radial-gradient(rgba(225, 6, 0, 0.05) 1px, transparent 0);
+                radial-gradient(rgba(225, 6, 0, 0.06) 1px, transparent 0);
             background-size: 24px 24px;
             background-position: 0 0, 12px 12px;
         }
 
-        .editorial-border {
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        /* Sol télémétrique 3D en perspective (tunnel aéro) */
+        .perspective-floor {
+            background-image:
+                linear-gradient(to right, rgba(225, 6, 0, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 52px 52px;
+            transform: perspective(650px) rotateX(68deg);
+            transform-origin: center top;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 75%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 75%, transparent 100%);
+        }
+
+        /* Aluminium usiné CNC (té de fourche supérieur) */
+        .cnc-brushed-metal {
+            background: linear-gradient(
+                180deg,
+                rgba(48, 48, 58, 0.95) 0%,
+                rgba(22, 22, 28, 0.98) 48%,
+                rgba(11, 11, 15, 1) 100%
+            );
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.85),
+                0 35px 90px -15px rgba(0, 0, 0, 0.98),
+                0 0 60px rgba(225, 6, 0, 0.2);
+        }
+
+        /* Relief profond des cartes sportbike */
+        .sport-depth-card {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+                0 26px 55px -18px rgba(0, 0, 0, 0.92),
+                0 10px 24px -10px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            transform-style: preserve-3d;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .sport-depth-card:hover {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.24),
+                0 34px 70px -15px rgba(0, 0, 0, 0.98),
+                0 0 38px -8px rgba(225, 6, 0, 0.35);
+            border-color: rgba(225, 6, 0, 0.45);
+        }
+
+        /* Élévation Z des éléments internes sur les cartes 3D */
+        .depth-layer-1 {
+            transform: translateZ(16px);
+        }
+
+        .depth-layer-2 {
+            transform: translateZ(28px);
+        }
+
+        /* Rainure encastrée des jauges de sensations */
+        .recessed-track {
+            background: #070709;
+            box-shadow:
+                inset 0 2px 5px rgba(0, 0, 0, 0.95),
+                0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .tft-scanlines {
@@ -102,7 +175,7 @@
                 115deg,
                 transparent 20%,
                 rgba(255, 255, 255, 0.05) 38%,
-                rgba(255, 255, 255, 0.14) 44%,
+                rgba(255, 255, 255, 0.15) 44%,
                 rgba(225, 6, 0, 0.08) 49%,
                 transparent 62%
             );
@@ -135,8 +208,8 @@
             padding: 1px;
             background: radial-gradient(
                 360px circle at var(--spot-x) var(--spot-y),
-                rgba(225, 6, 0, 0.65),
-                rgba(109, 40, 217, 0.3) 40%,
+                rgba(225, 6, 0, 0.7),
+                rgba(109, 40, 217, 0.35) 40%,
                 transparent 75%
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -155,7 +228,7 @@
             border-radius: inherit;
             background: radial-gradient(
                 420px circle at var(--spot-x) var(--spot-y),
-                rgba(225, 6, 0, 0.11),
+                rgba(225, 6, 0, 0.12),
                 transparent 65%
             );
             opacity: 0;
@@ -212,6 +285,10 @@
         .tft-perspective-stage {
             perspective: 1400px;
         }
+
+        .tft-3d-body {
+            transform-style: preserve-3d;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-aprilia-red selection:text-white">
@@ -224,7 +301,6 @@
 
     <!-- ==================== RIDEAU D'OUVERTURE IGNITION + SIGNATURE LED ==================== -->
     <div id="ignition-overlay" class="fixed inset-0 z-[100] bg-aprilia-black flex flex-col items-center justify-center transition-opacity duration-700 pointer-events-none px-4">
-        <!-- Signature lumineuse Triple-LED RS 457 -->
         <div class="flex items-center gap-3 mb-5">
             <span class="w-10 sm:w-14 h-1.5 rounded-full bg-white shadow-[0_0_20px_#ffffff,0_0_40px_#E10600] transform -skew-x-[25deg]"></span>
             <span class="w-4 h-2 rounded-full bg-aprilia-red shadow-[0_0_22px_#E10600] animate-ping"></span>
@@ -238,11 +314,11 @@
         <p class="font-racing italic font-bold text-lg sm:text-2xl tracking-[0.22em] uppercase text-white text-center">
             APRILIA <span class="text-aprilia-red">RS 457</span> // TFT BOOT
         </p>
-        <p class="font-racing text-[10px] sm:text-[11px] tracking-[0.3em] text-zinc-500 uppercase mt-1">RACING TELEMETRY & LIGHT SYSTEM</p>
+        <p class="font-racing text-[10px] sm:text-[11px] tracking-[0.3em] text-zinc-500 uppercase mt-1">RACING TELEMETRY & AERO SYSTEM</p>
     </div>
 
     <!-- ==================== NAVIGATION ÉDITORIALE RACING ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-aprilia-black/90 backdrop-blur-xl border-b border-white/10">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-aprilia-black/90 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <!-- Logo / Signature Pilote Sportbike -->
@@ -283,7 +359,7 @@
                 <!-- Actions Droite : Instagram + Menu Mobile -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
                     <a href="https://instagram.com/paulvictor.ig" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl bg-aprilia-charcoal hover:bg-aprilia-red/20 border border-white/15 hover:border-aprilia-red text-xs font-racing italic font-bold uppercase tracking-wider text-white transition-all shadow-[0_0_20px_rgba(225,6,0,0.12)] hover:shadow-[0_0_20px_rgba(225,6,0,0.4)]">
+                       class="inline-flex items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl bg-aprilia-charcoal hover:bg-aprilia-red/20 border border-white/15 hover:border-aprilia-red text-xs font-racing italic font-bold uppercase tracking-wider text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_6px_18px_rgba(0,0,0,0.6)] hover:shadow-[0_0_20px_rgba(225,6,0,0.4)]">
                         <svg class="w-4 h-4 text-aprilia-red shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                         </svg>
@@ -329,24 +405,25 @@
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION : DÉZOOM GP REPLICA DANS L'ÉCRAN TFT APRILIA ==================== -->
-    <section id="hero-tft-stage" class="relative min-h-[135vh] sm:min-h-[145vh] pt-16 sm:pt-20 border-b border-white/10">
-        <!-- Grille télémétrique & faisceaux lumineux de paddock en arrière-plan -->
+    <!-- ==================== HERO SECTION : COCKPIT TFT 3D & DÉZOOM GP REPLICA ==================== -->
+    <section id="hero-tft-stage" class="relative min-h-[135vh] sm:min-h-[145vh] pt-16 sm:pt-20">
+        <!-- Plan 1 (Arrière-plan profond) : Grille télémétrique & sol 3D en perspective -->
         <div class="fixed inset-0 pointer-events-none opacity-20 -z-10">
             <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] sm:bg-[size:64px_64px]"></div>
         </div>
+        <div class="absolute inset-x-0 bottom-0 h-[55vh] perspective-floor pointer-events-none opacity-65"></div>
 
-        <!-- Faisceaux lumineux dynamiques (Pit-Lane Beams) -->
+        <!-- Plan 2 : Faisceaux lumineux dynamiques (Pit-Lane Beams) -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="pit-light-beam animate-beam-sweep absolute -top-24 left-[15%] w-48 sm:w-80 h-[520px]"></div>
             <div class="pit-light-beam animate-beam-sweep absolute -top-20 right-[12%] w-44 sm:w-72 h-[480px]" style="animation-delay: -4.5s;"></div>
             <div id="hero-ambient-orb" class="animate-pulse-glow absolute top-20 left-1/2 -translate-x-1/2 w-[340px] sm:w-[620px] h-[240px] sm:h-[360px] bg-aprilia-red/25 rounded-full blur-[110px] sm:blur-[145px]"></div>
         </div>
 
-        <!-- Conteneur Sticky calibré avec 100dvh pour mobile & desktop -->
-        <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] min-h-[520px] flex flex-col justify-center py-2.5 sm:py-5 overflow-hidden tft-perspective-stage">
-            <!-- Filigrane géant "RS457" en parallaxe -->
-            <div id="hero-watermark" class="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-racing italic font-bold text-[92px] xs:text-[115px] sm:text-[210px] lg:text-[290px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.06)] select-none pointer-events-none will-change-transform">
+        <!-- Conteneur Sticky calibré avec 100dvh -->
+        <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] min-h-[530px] flex flex-col justify-center py-2.5 sm:py-5 overflow-hidden tft-perspective-stage">
+            <!-- Plan 3 : Filigrane géant "RS457" en parallaxe profonde -->
+            <div id="hero-watermark" class="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-racing italic font-bold text-[92px] xs:text-[115px] sm:text-[210px] lg:text-[290px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.07)] drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] select-none pointer-events-none will-change-transform">
                 RS457
             </div>
 
@@ -355,22 +432,22 @@
                 <!-- En-tête Sportbike Moderne au-dessus de l'écran TFT -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 opacity-0 animate-fade-up" style="animation-delay: 0.2s;">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-aprilia-charcoal/90 border border-aprilia-red/40 mb-1 sm:mb-1.5 shadow-[0_0_20px_rgba(225,6,0,0.2)]">
+                        <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-aprilia-charcoal/90 border border-aprilia-red/40 mb-1 sm:mb-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_8px_20px_rgba(0,0,0,0.75)]">
                             <span class="w-2 h-2 rounded-full bg-aprilia-red shadow-[0_0_8px_#E10600] animate-pulse"></span>
                             <span class="font-racing italic text-[10px] sm:text-[11px] font-bold tracking-[0.18em] sm:tracking-[0.2em] uppercase text-zinc-200">
                                 NOALE RACING // <span class="text-aprilia-red">APRILIA TFT 5"</span>
                             </span>
                         </div>
-                        <h1 class="font-racing italic font-bold uppercase tracking-tight leading-[0.96] text-xl xs:text-2xl sm:text-4xl lg:text-5xl text-white">
+                        <h1 class="font-racing italic font-bold uppercase tracking-tight leading-[0.96] text-xl xs:text-2xl sm:text-4xl lg:text-5xl text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.9)]">
                             <span class="text-zinc-500">//</span>
                             <span class="bg-gradient-to-r from-white via-zinc-100 to-aprilia-red bg-clip-text text-transparent pr-1.5">APRILIA RS 457</span>
-                            <span class="inline-block align-middle ml-0.5 px-2 sm:px-2.5 py-0.5 rounded-lg bg-aprilia-red text-white text-[10px] sm:text-sm tracking-[0.16em] transform -skew-x-12 shadow-[0_0_22px_rgba(225,6,0,0.75)]">GP REPLICA</span>
+                            <span class="inline-block align-middle ml-0.5 px-2 sm:px-2.5 py-0.5 rounded-lg bg-aprilia-red text-white text-[10px] sm:text-sm tracking-[0.16em] transform -skew-x-12 shadow-[0_6px_22px_rgba(225,6,0,0.75)]">GP REPLICA</span>
                         </h1>
                     </div>
 
                     <div class="flex items-center justify-between sm:justify-end gap-2">
                         <button type="button" id="replay-tft-zoom-btn"
-                                class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-aprilia-charcoal/90 hover:bg-aprilia-red/20 border border-white/15 hover:border-aprilia-red font-racing italic text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-200 hover:text-white transition-all cursor-pointer shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                                class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-aprilia-charcoal/90 hover:bg-aprilia-red/20 border border-white/15 hover:border-aprilia-red font-racing italic text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-200 hover:text-white transition-all cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_rgba(0,0,0,0.7)]">
                             <svg class="w-3.5 h-3.5 text-aprilia-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
@@ -379,23 +456,29 @@
                     </div>
                 </div>
 
-                <!-- ==================== BOÎTIER ÉCRAN TFT COULEUR 5" APRILIA ==================== -->
+                <!-- ==================== BOÎTIER ÉCRAN TFT 5" MONTÉ SUR TÉ DE FOURCHE CNC ==================== -->
                 <div id="aprilia-tft-unit"
-                     class="relative mx-auto w-full rounded-[20px] sm:rounded-[32px] bg-gradient-to-b from-[#23232b] via-[#111116] to-[#08080a] p-2 sm:p-3.5 lg:p-4 border border-white/20 sm:border-2 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_55px_rgba(225,6,0,0.22)] opacity-0 animate-fade-up will-change-transform"
+                     class="tft-3d-body relative mx-auto w-full rounded-[22px] sm:rounded-[34px] cnc-brushed-metal p-2.5 sm:p-4 lg:p-5 border border-white/20 opacity-0 animate-fade-up will-change-transform"
                      style="animation-delay: 0.35s;">
+
+                    <!-- Visserie CNC en relief aux 4 coins du boîtier TFT -->
+                    <span class="hidden sm:block absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.9)]"></span>
+                    <span class="hidden sm:block absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.9)]"></span>
+                    <span class="hidden sm:block absolute bottom-3 left-3 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.9)]"></span>
+                    <span class="hidden sm:block absolute bottom-3 right-3 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.9)]"></span>
 
                     <!-- Halo supérieur projeté par les Shift-Lights -->
                     <div id="tft-bezel-glow" class="absolute -top-2 left-1/2 -translate-x-1/2 w-2/3 h-6 bg-aprilia-red/40 blur-xl rounded-full pointer-events-none transition-opacity duration-300"></div>
 
                     <!-- Liseré supérieur Shift-Lights LED intégré au cadre TFT -->
-                    <div class="flex items-center justify-between px-2.5 sm:px-6 pb-1.5 sm:pb-2">
+                    <div class="flex items-center justify-between px-2.5 sm:px-6 pb-1.5 sm:pb-2.5">
                         <div class="flex items-center gap-2">
-                            <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.22em] text-zinc-300 uppercase">aprilia</span>
-                            <span class="text-[10px] font-mono text-zinc-500 hidden md:inline">A-PRC // QUICKSHIFTER</span>
+                            <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.22em] text-zinc-200 uppercase drop-shadow">aprilia</span>
+                            <span class="text-[10px] font-mono text-zinc-500 hidden md:inline">A-PRC // CNC COCKPIT</span>
                         </div>
 
                         <!-- Rampe Shift-Lights LED Réactive au RPM -->
-                        <div id="tft-shift-lights" class="flex items-center gap-1.5 sm:gap-2" aria-label="Rampe Shift-Lights RPM">
+                        <div id="tft-shift-lights" class="flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-black/70 border border-white/10 shadow-inner" aria-label="Rampe Shift-Lights RPM">
                             <span data-led-index="0" class="shift-led w-2 h-1.5 sm:w-3.5 sm:h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] transition-all duration-150"></span>
                             <span data-led-index="1" class="shift-led w-2 h-1.5 sm:w-3.5 sm:h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] transition-all duration-150"></span>
                             <span data-led-index="2" class="shift-led w-2 h-1.5 sm:w-3.5 sm:h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] transition-all duration-150"></span>
@@ -406,12 +489,12 @@
 
                         <div class="flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-xs font-racing italic font-bold text-aprilia-red tracking-wider sm:tracking-widest">
                             <span class="hidden xs:inline">ZOOM</span>
-                            <span id="tft-zoom-readout" class="font-mono text-white bg-white/10 px-1.5 py-0.5 rounded">192%</span>
+                            <span id="tft-zoom-readout" class="font-mono text-white bg-black/70 border border-white/10 px-1.5 py-0.5 rounded shadow-inner">192%</span>
                         </div>
                     </div>
 
-                    <!-- Dalle Écran TFT Active (4:3 sur mobile pour éviter tout chevauchement, 16:9 dès sm:) -->
-                    <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] max-h-[45dvh] sm:max-h-[54vh] rounded-[14px] sm:rounded-[22px] bg-[#050507] border border-white/15 overflow-hidden shadow-inner">
+                    <!-- Dalle Écran TFT Active encastrée (Profondeur interne + HUD flottant) -->
+                    <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] max-h-[45dvh] sm:max-h-[54vh] rounded-[14px] sm:rounded-[22px] bg-[#040406] border border-white/15 overflow-hidden shadow-[inset_0_14px_38px_rgba(0,0,0,0.98),inset_0_0_0_1px_rgba(0,0,0,0.9)]">
 
                         <!-- IMAGE DE LA GP REPLICA RS 457 QUI SE DÉZOOME DANS L'ÉCRAN TFT -->
                         <img id="hero-gp-replica-img"
@@ -421,31 +504,31 @@
                              class="w-full h-full object-cover object-center will-change-transform"
                              style="transform: scale(1.92);">
 
-                        <!-- Reflet vitré dynamique + scanlines + vignettage -->
+                        <!-- Reflet vitré dynamique + scanlines + vignettage profond -->
                         <div id="tft-glare-layer" class="absolute inset-0 tft-glass-glare pointer-events-none"></div>
                         <div class="absolute inset-0 tft-scanlines pointer-events-none"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-aprilia-black/95 via-transparent to-aprilia-black/75 pointer-events-none"></div>
-                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_46%,rgba(10,10,12,0.88)_100%)] pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_44%,rgba(6,6,8,0.92)_100%)] pointer-events-none"></div>
 
-                        <!-- Barre Supérieure du Tableau de Bord TFT Aprilia -->
-                        <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-5 sm:left-6 sm:right-6 flex items-center justify-between gap-2 z-10">
+                        <!-- Barre Supérieure Flottante du Tableau de Bord TFT Aprilia -->
+                        <div id="tft-hud-top" class="absolute top-2.5 left-2.5 right-2.5 sm:top-5 sm:left-6 sm:right-6 flex items-center justify-between gap-2 z-10 will-change-transform">
                             <div class="flex items-center gap-1.5 sm:gap-3">
-                                <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-aprilia-red text-white font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.18em] uppercase shadow-[0_0_15px_rgba(225,6,0,0.8)]">
+                                <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-aprilia-red text-white font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.18em] uppercase shadow-[0_6px_18px_rgba(225,6,0,0.75)]">
                                     SPORT
                                 </span>
-                                <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[10px] sm:text-xs text-zinc-200">
+                                <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-black/80 backdrop-blur-md border border-white/15 font-mono text-[10px] sm:text-xs text-zinc-200 shadow-[0_8px_20px_rgba(0,0,0,0.75)]">
                                     ATC <strong class="text-aprilia-red">1</strong>
                                 </span>
-                                <span class="hidden xs:inline-block px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[10px] sm:text-xs text-zinc-200">
+                                <span class="hidden xs:inline-block px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-black/80 backdrop-blur-md border border-white/15 font-mono text-[10px] sm:text-xs text-zinc-200 shadow-[0_8px_20px_rgba(0,0,0,0.75)]">
                                     ABS <strong class="text-white">1</strong>
                                 </span>
-                                <span class="hidden md:inline-block px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono text-xs text-emerald-400">
+                                <span class="hidden md:inline-block px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/15 font-mono text-xs text-emerald-400 shadow-[0_8px_20px_rgba(0,0,0,0.75)]">
                                     AQS UP/DN
                                 </span>
                             </div>
 
                             <!-- Graduation compte-tours TFT dynamique -->
-                            <div class="flex items-center gap-1.5 bg-black/75 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-white/15">
+                            <div class="flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-white/15 shadow-[0_8px_20px_rgba(0,0,0,0.75)]">
                                 <span class="hidden sm:inline font-mono text-[10px] text-zinc-400 mr-1">RPM</span>
                                 <div id="tft-rpm-bars" class="flex items-end gap-0.5 sm:gap-1 h-3 sm:h-4">
                                     <span data-bar-index="0" class="rpm-bar w-1 sm:w-1.5 h-1.5 sm:h-2 rounded-xs bg-white transition-opacity duration-150"></span>
@@ -462,9 +545,9 @@
                             </div>
                         </div>
 
-                        <!-- Viseur optique d'angle au centre de l'écran TFT -->
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div class="w-32 h-20 sm:w-64 sm:h-36 border border-white/15 rounded-2xl relative opacity-65">
+                        <!-- Viseur optique d'angle flottant au centre de l'écran TFT -->
+                        <div id="tft-reticle" class="absolute inset-0 flex items-center justify-center pointer-events-none will-change-transform">
+                            <div class="w-32 h-20 sm:w-64 sm:h-36 border border-white/15 rounded-2xl relative opacity-70 shadow-[0_0_30px_rgba(0,0,0,0.6)]">
                                 <span class="absolute -top-px -left-px w-2.5 sm:w-3 h-2.5 sm:h-3 border-t-2 border-l-2 border-aprilia-red"></span>
                                 <span class="absolute -top-px -right-px w-2.5 sm:w-3 h-2.5 sm:h-3 border-t-2 border-r-2 border-aprilia-red"></span>
                                 <span class="absolute -bottom-px -left-px w-2.5 sm:w-3 h-2.5 sm:h-3 border-b-2 border-l-2 border-aprilia-red"></span>
@@ -472,10 +555,10 @@
                             </div>
                         </div>
 
-                        <!-- Bandeau Inférieur du Tableau de Bord TFT Aprilia (compact sans superposition mobile) -->
-                        <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-5 sm:left-6 sm:right-6 flex items-end justify-between gap-2 z-10">
+                        <!-- Bandeau Inférieur Flottant du Tableau de Bord TFT Aprilia -->
+                        <div id="tft-hud-bottom" class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-5 sm:left-6 sm:right-6 flex items-end justify-between gap-2 z-10 will-change-transform">
                             <!-- Bloc Vitesse & Rapport Engagé -->
-                            <div class="flex items-center gap-2.5 sm:gap-5 bg-black/80 backdrop-blur-md px-3 py-1.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl border border-white/15">
+                            <div class="flex items-center gap-2.5 sm:gap-5 bg-black/85 backdrop-blur-md px-3 py-1.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl border border-white/15 shadow-[0_14px_32px_rgba(0,0,0,0.85)]">
                                 <div>
                                     <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-widest text-zinc-400">VITESSE</p>
                                     <div class="flex items-baseline gap-1">
@@ -488,7 +571,7 @@
 
                                 <div class="text-center">
                                     <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-widest text-zinc-400">GEAR</p>
-                                    <span id="tft-gear-val" class="inline-flex items-center justify-center w-6 h-6 sm:w-9 sm:h-9 rounded-md sm:rounded-lg bg-aprilia-red/20 border border-aprilia-red font-racing italic font-bold text-sm sm:text-2xl text-aprilia-red leading-none shadow-[0_0_12px_rgba(225,6,0,0.4)]">
+                                    <span id="tft-gear-val" class="inline-flex items-center justify-center w-6 h-6 sm:w-9 sm:h-9 rounded-md sm:rounded-lg bg-aprilia-red/20 border border-aprilia-red font-racing italic font-bold text-sm sm:text-2xl text-aprilia-red leading-none shadow-[0_0_14px_rgba(225,6,0,0.45)]">
                                         5
                                     </span>
                                 </div>
@@ -512,7 +595,7 @@
                             </div>
 
                             <!-- Signature Pilote & Instagram intégrés dans le TFT -->
-                            <div class="flex items-center gap-2 bg-black/80 backdrop-blur-md px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border border-white/15">
+                            <div class="flex items-center gap-2 bg-black/85 backdrop-blur-md px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border border-white/15 shadow-[0_14px_32px_rgba(0,0,0,0.85)]">
                                 <div class="text-right">
                                     <p class="hidden xs:block font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-zinc-400">PILOTE</p>
                                     <a href="https://instagram.com/paulvictor.ig" target="_blank" rel="noopener noreferrer"
@@ -532,7 +615,7 @@
                     </div>
 
                     <!-- Bandeau télémétrie secondaire dédié au format mobile (< md) -->
-                    <div class="grid grid-cols-3 gap-1.5 mt-2 md:hidden bg-black/60 rounded-xl p-2 border border-white/10 text-center">
+                    <div class="grid grid-cols-3 gap-1.5 mt-2 md:hidden bg-black/70 rounded-xl p-2 border border-white/10 shadow-inner text-center">
                         <div>
                             <p class="font-mono text-[8px] text-zinc-400">PUISSANCE</p>
                             <p class="font-racing italic font-bold text-xs text-white">47.6 CH</p>
@@ -548,7 +631,7 @@
                     </div>
 
                     <!-- Bouton de commande inférieur du boîtier TFT -->
-                    <div class="flex items-center justify-between px-2.5 sm:px-6 pt-1.5 sm:pt-2 text-[9px] sm:text-[10px] font-mono text-zinc-500">
+                    <div class="flex items-center justify-between px-2.5 sm:px-6 pt-1.5 sm:pt-2.5 text-[9px] sm:text-[10px] font-mono text-zinc-500">
                         <span>TEMP: 86°C // BATT: 14.1V</span>
                         <span class="text-zinc-400 uppercase tracking-wider">DÉFILEZ POUR DÉZOOMER</span>
                     </div>
@@ -557,8 +640,15 @@
         </div>
     </section>
 
-    <!-- ==================== SECTION CINÉMATIQUE AU SCROLL : GP REPLICA ==================== -->
-    <section id="showcase" class="relative h-[235vh] sm:h-[260vh] bg-aprilia-black border-b border-white/10">
+    <!-- Séparateur Splitter Aérodynamique -->
+    <div class="relative h-px bg-gradient-to-r from-transparent via-white/20 to-transparent">
+        <div class="absolute left-1/2 -translate-x-1/2 -top-2.5 px-3 py-0.5 rounded-full bg-aprilia-charcoal border border-aprilia-red/50 font-mono text-[9px] tracking-[0.25em] text-aprilia-red uppercase shadow-[0_6px_16px_rgba(0,0,0,0.9)]">
+            AERO STAGE 01
+        </div>
+    </div>
+
+    <!-- ==================== SECTION CINÉMATIQUE MULTI-PLANS AU SCROLL : GP REPLICA ==================== -->
+    <section id="showcase" class="relative h-[235vh] sm:h-[260vh] bg-aprilia-black">
         <!-- Cadre Sticky Plein Écran (100dvh) -->
         <div class="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden flex items-center justify-center bg-aprilia-black">
 
@@ -566,18 +656,23 @@
             <div id="cinema-bar-top" class="absolute top-0 inset-x-0 h-0 bg-black z-30 border-b border-white/10 transition-all duration-150"></div>
             <div id="cinema-bar-bottom" class="absolute bottom-0 inset-x-0 h-0 bg-black z-30 border-t border-white/10 transition-all duration-150"></div>
 
+            <!-- Plan Fond : Typographie monumentale en arrière-plan -->
+            <div id="cinema-bg-text" class="absolute inset-x-0 top-1/3 -translate-y-1/2 text-center font-racing italic font-bold text-[72px] sm:text-[170px] lg:text-[240px] leading-none text-white/[0.03] tracking-wider select-none pointer-events-none z-[1] will-change-transform">
+                NOALE GP
+            </div>
+
             <!-- Halos d'ambiance dynamiques rouge & violet GP Replica -->
             <div id="showcase-glow" class="absolute w-[340px] sm:w-[680px] h-[240px] sm:h-[380px] bg-aprilia-red/35 rounded-full blur-[120px] sm:blur-[160px] opacity-25 pointer-events-none"></div>
             <div id="showcase-purple-glow" class="absolute right-[10%] top-[25%] w-[260px] sm:w-[460px] h-[200px] sm:h-[300px] bg-aprilia-purple/25 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
 
-            <!-- Traînées lumineuses de vitesse (activées selon l'accélération au scroll) -->
+            <!-- Traînées lumineuses de vitesse -->
             <div id="cinema-speed-lines" class="absolute inset-0 pointer-events-none z-10 opacity-0 transition-opacity duration-300 overflow-hidden">
                 <span class="speed-line absolute top-[24%] left-0 w-44 sm:w-72 h-[1px] bg-gradient-to-r from-transparent via-white/70 to-transparent"></span>
                 <span class="speed-line absolute top-[48%] left-0 w-56 sm:w-96 h-[1.5px] bg-gradient-to-r from-transparent via-aprilia-red/80 to-transparent" style="animation-delay: -0.55s;"></span>
                 <span class="speed-line absolute top-[71%] left-0 w-40 sm:w-64 h-[1px] bg-gradient-to-r from-transparent via-purple-400/70 to-transparent" style="animation-delay: -1.1s;"></span>
             </div>
 
-            <!-- Image Principale GP Replica animée au scroll -->
+            <!-- Plan Sujet : Image Principale GP Replica animée au scroll -->
             <div class="relative w-full h-full flex items-center justify-center overflow-hidden">
                 <img id="scroll-bike-image"
                      src="https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/HERO-RS-457-GP-Replica-D-1920x800/original/HERO-RS-457-GP-Replica-D-1920x800.jpg"
@@ -591,9 +686,9 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-aprilia-black/85 via-transparent to-aprilia-black/65 pointer-events-none"></div>
             </div>
 
-            <!-- HUD Télémétrie Supérieur (compact sur mobile) -->
+            <!-- Plan Avant : HUD Télémétrie Supérieur flottant -->
             <div class="absolute top-3.5 left-3.5 right-3.5 sm:top-8 sm:left-8 sm:right-8 z-20 flex flex-wrap items-center justify-between gap-2 sm:gap-4 max-w-7xl mx-auto">
-                <div class="flex items-center gap-2 sm:gap-3 bg-aprilia-black/80 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-white/15">
+                <div class="flex items-center gap-2 sm:gap-3 bg-aprilia-black/85 backdrop-blur-xl px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
                     <span class="w-2 h-2 rounded-full bg-aprilia-red shadow-[0_0_8px_#E10600] animate-pulse"></span>
                     <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase text-white">
                         CINÉMA // <span class="text-aprilia-red">GP REPLICA</span>
@@ -601,7 +696,7 @@
                 </div>
 
                 <!-- Télémétrie synchronisée au scroll -->
-                <div class="flex items-center gap-3 sm:gap-6 bg-aprilia-black/80 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-white/15">
+                <div class="flex items-center gap-3 sm:gap-6 bg-aprilia-black/85 backdrop-blur-xl px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
                     <div>
                         <p class="font-mono text-[8px] sm:text-[9px] text-zinc-400 uppercase">RÉGIME</p>
                         <p class="font-racing italic font-bold text-xs sm:text-base text-white"><span id="cinema-rpm">3 800</span> <span class="text-[9px] sm:text-[10px] text-aprilia-red">TR/M</span></p>
@@ -619,12 +714,12 @@
                 </div>
             </div>
 
-            <!-- Séquences Narratives Empilées avec transitions fluides -->
+            <!-- Plan Avant : Séquences Narratives Empilées avec profondeur carbone -->
             <div class="absolute bottom-4 sm:bottom-12 left-3.5 right-3.5 sm:left-8 sm:right-8 z-20 max-w-7xl mx-auto">
                 <div class="grid grid-cols-1 items-end">
 
                     <!-- Séquence 1 -->
-                    <div id="cinema-step-1" class="col-start-1 row-start-1 max-w-xl bg-aprilia-black/85 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] transition-all duration-300">
+                    <div id="cinema-step-1" class="col-start-1 row-start-1 max-w-xl carbon-weave bg-aprilia-black/90 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_rgba(0,0,0,0.92)] transition-all duration-300">
                         <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.22em] text-aprilia-red uppercase">01 // AÉRODYNAMIQUE MOTOGP</span>
                         <h2 class="font-racing italic font-bold text-xl sm:text-4xl uppercase text-white mt-0.5 sm:mt-1">
                             DOUBLE CARÉNAGE INTÉGRÉ
@@ -635,7 +730,7 @@
                     </div>
 
                     <!-- Séquence 2 -->
-                    <div id="cinema-step-2" class="col-start-1 row-start-1 max-w-xl bg-aprilia-black/85 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
+                    <div id="cinema-step-2" class="col-start-1 row-start-1 max-w-xl carbon-weave bg-aprilia-black/90 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_rgba(0,0,0,0.92)] opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
                         <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.22em] text-aprilia-red uppercase">02 // CHÂSSIS ALUMINIUM</span>
                         <h2 class="font-racing italic font-bold text-xl sm:text-4xl uppercase text-white mt-0.5 sm:mt-1">
                             159 KG DE PRÉCISION PURE
@@ -646,7 +741,7 @@
                     </div>
 
                     <!-- Séquence 3 -->
-                    <div id="cinema-step-3" class="col-start-1 row-start-1 max-w-xl bg-aprilia-black/85 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
+                    <div id="cinema-step-3" class="col-start-1 row-start-1 max-w-xl carbon-weave bg-aprilia-black/90 backdrop-blur-xl p-4 sm:p-7 rounded-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_rgba(0,0,0,0.92)] opacity-0 translate-y-3 pointer-events-none transition-all duration-300">
                         <span class="font-racing italic font-bold text-[10px] sm:text-xs tracking-[0.22em] text-aprilia-red uppercase">03 // ÉDITION GP REPLICA</span>
                         <h2 class="font-racing italic font-bold text-xl sm:text-4xl uppercase text-white mt-0.5 sm:mt-1">
                             QUICKSHIFTER & LIVRÉE USINE
@@ -661,11 +756,11 @@
                 <!-- Contrôles de chapitres cliquables + Barre de progression -->
                 <div class="mt-3 sm:mt-4 flex items-center gap-3">
                     <div class="flex items-center gap-1.5">
-                        <button type="button" data-cinema-jump="0.1" class="cinema-dot-btn px-2 py-1 rounded-md bg-aprilia-red text-white font-mono text-[10px] font-bold transition-all cursor-pointer">01</button>
-                        <button type="button" data-cinema-jump="0.5" class="cinema-dot-btn px-2 py-1 rounded-md bg-white/10 text-zinc-400 hover:text-white font-mono text-[10px] font-bold transition-all cursor-pointer">02</button>
-                        <button type="button" data-cinema-jump="0.88" class="cinema-dot-btn px-2 py-1 rounded-md bg-white/10 text-zinc-400 hover:text-white font-mono text-[10px] font-bold transition-all cursor-pointer">03</button>
+                        <button type="button" data-cinema-jump="0.1" class="cinema-dot-btn px-2.5 py-1 rounded-md bg-aprilia-red text-white font-mono text-[10px] font-bold shadow-[0_4px_12px_rgba(225,6,0,0.5)] transition-all cursor-pointer">01</button>
+                        <button type="button" data-cinema-jump="0.5" class="cinema-dot-btn px-2.5 py-1 rounded-md bg-white/10 text-zinc-400 hover:text-white font-mono text-[10px] font-bold transition-all cursor-pointer">02</button>
+                        <button type="button" data-cinema-jump="0.88" class="cinema-dot-btn px-2.5 py-1 rounded-md bg-white/10 text-zinc-400 hover:text-white font-mono text-[10px] font-bold transition-all cursor-pointer">03</button>
                     </div>
-                    <div class="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div class="flex-1 h-1.5 recessed-track rounded-full overflow-hidden">
                         <div id="cinema-progress-bar" class="h-full bg-gradient-to-r from-aprilia-red via-rose-500 to-purple-500 w-0 shadow-[0_0_12px_#E10600]"></div>
                     </div>
                 </div>
@@ -673,8 +768,15 @@
         </div>
     </section>
 
+    <!-- Séparateur Splitter Aérodynamique -->
+    <div class="relative h-px bg-gradient-to-r from-transparent via-white/20 to-transparent">
+        <div class="absolute left-1/2 -translate-x-1/2 -top-2.5 px-3 py-0.5 rounded-full bg-aprilia-charcoal border border-aprilia-red/50 font-mono text-[9px] tracking-[0.25em] text-aprilia-red uppercase shadow-[0_6px_16px_rgba(0,0,0,0.9)]">
+            CHASSIS & LIVRÉE
+        </div>
+    </div>
+
     <!-- ==================== SECTION 01 : LA MACHINE ==================== -->
-    <section id="machine" class="scroll-mt-16 sm:scroll-mt-20 relative py-16 sm:py-28 carbon-pattern border-b border-white/10 overflow-hidden">
+    <section id="machine" class="scroll-mt-16 sm:scroll-mt-20 relative py-16 sm:py-28 carbon-pattern overflow-hidden">
         <!-- Halo lumineux studio -->
         <div class="absolute -left-24 top-1/3 w-72 sm:w-[460px] h-72 sm:h-[460px] bg-aprilia-red/12 rounded-full blur-[130px] pointer-events-none"></div>
         <div class="absolute -right-24 bottom-10 w-64 sm:w-[400px] h-64 sm:h-[400px] bg-aprilia-purple/12 rounded-full blur-[130px] pointer-events-none"></div>
@@ -683,58 +785,73 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14 reveal-on-scroll">
                 <div>
                     <p class="font-racing italic font-bold text-xs tracking-[0.25em] text-aprilia-red uppercase mb-2">01 // LA MACHINE</p>
-                    <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white">
+                    <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.85)]">
                         APRILIA RS 457 <span class="text-aprilia-red">GP REPLICA</span>
                     </h2>
                 </div>
                 <p class="max-w-md text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                    L'ADN racing de Noale concentré dans une sportive A2 affûtée. Livrée noire mate et brillante rehaussée des graphismes rouges et violets officiels Aprilia Racing.
+                    L'ADN MotoGP de Noale concentré dans une sportive A2 affûtée : livrée officielle RS-GP, cadre et bras oscillant peints en noir, capot de selle monoplace et quickshifter de série.
                 </p>
             </div>
 
-            <!-- Galerie éditoriale double des visuels officiels GP Replica -->
+            <!-- Galerie éditoriale double 100% Aprilia RS 457 GP Replica avec Tilt 3D -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-                <!-- Carte Principale Profil Studio -->
-                <div class="lg:col-span-7 spotlight-card group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-aprilia-charcoal editorial-border reveal-left">
-                    <div class="aspect-[16/10] overflow-hidden bg-black relative">
-                        <img src="https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/tab/TAB-Aprilia-RS-457-DM-900x675-A/original/TAB-Aprilia-RS-457-DM-900x675-A.png"
-                             onerror="this.onerror=null;this.src='https://placehold.co/900x675/141418/E10600?text=Aprilia+RS+457+Profil';"
+                <!-- Carte 1 : Profil GP Replica -->
+                <div class="lg:col-span-7 tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative rounded-2xl sm:rounded-3xl overflow-hidden reveal-left">
+                    <!-- Ailette aéro décorative en relief -->
+                    <span class="absolute top-3 left-3 z-20 w-5 h-5 border-t-2 border-l-2 border-aprilia-red/80 rounded-tl-lg pointer-events-none"></span>
+
+                    <div class="aspect-[16/10] overflow-hidden bg-black relative shadow-[inset_0_-20px_35px_rgba(0,0,0,0.9)]">
+                        <img src="images/rs457-gp-replica-profil.jpg"
+                             onerror="this.onerror=null;this.src='https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/HERO-RS-457-GP-Replica-D-1920x800/original/HERO-RS-457-GP-Replica-D-1920x800.jpg';this.style.objectPosition='38% center';"
                              alt="Profil Aprilia RS 457 GP Replica"
                              class="parallax-gallery-img w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 will-change-transform">
-                        <!-- Reflet studio -->
                         <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-aprilia-red/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                     </div>
-                    <div class="p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-t border-white/10">
-                        <div>
-                            <span class="font-racing italic text-xs font-bold tracking-widest text-aprilia-red uppercase">SILHOUETTE & ERGONOMIE</span>
-                            <h3 class="font-racing italic font-bold text-lg sm:text-2xl uppercase text-white mt-1">Ligne Superbike & Échappement 2-en-1</h3>
+
+                    <div class="p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-t border-white/10 bg-gradient-to-b from-aprilia-charcoal/90 to-aprilia-black/95">
+                        <div class="depth-layer-1">
+                            <span class="font-racing italic text-xs font-bold tracking-widest text-aprilia-red uppercase">LIVRÉE RS-GP & SILHOUETTE</span>
+                            <h3 class="font-racing italic font-bold text-lg sm:text-2xl uppercase text-white mt-1">Carénage GP Replica & Cadre Noir</h3>
                         </div>
-                        <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-zinc-300 self-start sm:self-center">
-                            NOALE // ITALIA
+                        <span class="depth-layer-2 inline-flex items-center px-3 py-1.5 rounded-xl bg-black/70 border border-white/15 font-mono text-xs text-zinc-200 self-start sm:self-center shadow-[0_8px_20px_rgba(0,0,0,0.75)]">
+                            GP REPLICA // 2026
                         </span>
                     </div>
                 </div>
 
-                <!-- Carte Secondaire Vue Circuit -->
-                <div class="lg:col-span-5 spotlight-card group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-aprilia-charcoal editorial-border reveal-right" style="transition-delay: 0.12s;">
-                    <div class="aspect-[16/10] lg:aspect-[4/3] overflow-hidden bg-black relative">
-                        <img src="https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/tab/TAB-Aprilia-RS-457-DM-900x675-C/original/TAB-Aprilia-RS-457-DM-900x675-C.png"
-                             onerror="this.onerror=null;this.src='https://placehold.co/900x675/141418/E10600?text=Aprilia+RS+457+Circuit';"
-                             alt="Aprilia RS 457 sur circuit"
+                <!-- Carte 2 : Détails & Équipement GP Replica -->
+                <div class="lg:col-span-5 tilt-3d-card spotlight-card sport-depth-card carbon-weave group relative rounded-2xl sm:rounded-3xl overflow-hidden reveal-right" style="transition-delay: 0.12s;">
+                    <span class="absolute top-3 right-3 z-20 w-5 h-5 border-t-2 border-r-2 border-aprilia-red/80 rounded-tr-lg pointer-events-none"></span>
+
+                    <div class="aspect-[16/10] lg:aspect-[4/3] overflow-hidden bg-black relative shadow-[inset_0_-20px_35px_rgba(0,0,0,0.9)]">
+                        <img src="images/rs457-gp-replica-details.jpg"
+                             onerror="this.onerror=null;this.src='https://wlassets.aprilia.com/wlassets/aprilia/master/Range/RS_457/family_page/2026/HERO-RS-457-GP-Replica-D-1920x800/original/HERO-RS-457-GP-Replica-D-1920x800.jpg';this.style.objectPosition='76% 42%';"
+                             alt="Détails Aprilia RS 457 GP Replica"
                              class="parallax-gallery-img w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 will-change-transform">
                         <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-aprilia-purple/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                     </div>
-                    <div class="p-5 sm:p-8 border-t border-white/10">
-                        <span class="font-racing italic text-xs font-bold tracking-widest text-aprilia-red uppercase">CHÂSSIS & AGILITÉ</span>
-                        <h3 class="font-racing italic font-bold text-lg sm:text-2xl uppercase text-white mt-1">Née pour l'attaque sur piste & cols</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
-                            Fourche inversée de 41 mm, disque avant de 320 mm avec étrier radial ByBre et électronique Ride-by-Wire à 3 modes de conduite.
-                        </p>
+
+                    <div class="p-5 sm:p-8 border-t border-white/10 bg-gradient-to-b from-aprilia-charcoal/90 to-aprilia-black/95">
+                        <div class="depth-layer-1">
+                            <span class="font-racing italic text-xs font-bold tracking-widest text-aprilia-red uppercase">DOTATION GP REPLICA</span>
+                            <h3 class="font-racing italic font-bold text-lg sm:text-2xl uppercase text-white mt-1">Capot Monoplace, Quickshifter & Freinage Racing</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                                Shifter bidirectionnel AQS de série, plaquettes de frein avant racing homologuées, té supérieur noir et capot de selle passager assorti à la livrée MotoGP.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Séparateur Splitter Aérodynamique -->
+    <div class="relative h-px bg-gradient-to-r from-transparent via-white/20 to-transparent">
+        <div class="absolute left-1/2 -translate-x-1/2 -top-2.5 px-3 py-0.5 rounded-full bg-aprilia-charcoal border border-aprilia-red/50 font-mono text-[9px] tracking-[0.25em] text-aprilia-red uppercase shadow-[0_6px_16px_rgba(0,0,0,0.9)]">
+            TELEMETRY DATA
+        </div>
+    </div>
 
     <!-- ==================== SECTION 02 : FICHE TECHNIQUE INTERACTIVE ==================== -->
     <section id="specs" class="scroll-mt-16 sm:scroll-mt-20 relative py-16 sm:py-28 bg-aprilia-dark border-b border-white/10 overflow-hidden">
@@ -744,15 +861,15 @@
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12 reveal-on-scroll">
                 <div>
                     <p class="font-racing italic font-bold text-xs tracking-[0.25em] text-aprilia-red uppercase mb-2">02 // FICHE TECHNIQUE</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white">
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.85)]">
                         DONNÉES <span class="text-aprilia-red">TECHNIQUES</span> & RESSENTI
                     </h2>
                 </div>
 
-                <!-- Sélecteur d'onglets pleine largeur sur petit mobile -->
-                <div class="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-aprilia-charcoal border border-white/10 w-full sm:w-auto">
+                <!-- Sélecteur d'onglets encastré -->
+                <div class="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-black/80 border border-white/10 shadow-[inset_0_2px_6px_rgba(0,0,0,0.9)] w-full sm:w-auto">
                     <button type="button" onclick="switchSpecTab('moteur')" id="tab-moteur"
-                            class="spec-tab-btn min-h-[42px] px-3 sm:px-4 py-2 rounded-xl font-racing italic font-bold text-[11px] sm:text-xs uppercase tracking-wider bg-aprilia-red text-white shadow-[0_0_20px_rgba(225,6,0,0.45)] transition-all cursor-pointer">
+                            class="spec-tab-btn min-h-[42px] px-3 sm:px-4 py-2 rounded-xl font-racing italic font-bold text-[11px] sm:text-xs uppercase tracking-wider bg-aprilia-red text-white shadow-[0_4px_18px_rgba(225,6,0,0.5)] transition-all cursor-pointer">
                         Moteur
                     </button>
                     <button type="button" onclick="switchSpecTab('chassis')" id="tab-chassis"
@@ -767,31 +884,31 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-                <!-- Grille des caractéristiques dynamiques -->
+                <!-- Grille des caractéristiques dynamiques en relief carbone -->
                 <div id="specs-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 reveal-on-scroll">
                     <!-- Rempli dynamiquement au chargement -->
                 </div>
 
-                <!-- Indice de Sensations Pilote -->
-                <div class="lg:col-span-5 spotlight-card rounded-2xl sm:rounded-3xl bg-aprilia-charcoal p-5 sm:p-8 editorial-border reveal-on-scroll" style="transition-delay: 0.15s;">
-                    <div class="flex items-center justify-between mb-5 sm:mb-6">
+                <!-- Indice de Sensations Pilote avec jauges encastrées -->
+                <div class="lg:col-span-5 tilt-3d-card spotlight-card sport-depth-card carbon-weave rounded-2xl sm:rounded-3xl p-5 sm:p-8 reveal-on-scroll" style="transition-delay: 0.15s;">
+                    <div class="flex items-center justify-between mb-5 sm:mb-6 depth-layer-1">
                         <div>
                             <span class="font-racing italic text-xs font-bold tracking-widest text-aprilia-red uppercase">ANALYSE PILOTE</span>
                             <h3 class="font-racing italic font-bold text-xl sm:text-2xl uppercase text-white mt-0.5">Indice de Sensations</h3>
                         </div>
-                        <span class="px-3 py-1 rounded-lg bg-aprilia-red/15 border border-aprilia-red/40 font-mono text-xs font-bold text-aprilia-red shadow-[0_0_15px_rgba(225,6,0,0.25)]">
+                        <span class="px-3 py-1 rounded-lg bg-aprilia-red/15 border border-aprilia-red/40 font-mono text-xs font-bold text-aprilia-red shadow-[0_6px_16px_rgba(225,6,0,0.25)]">
                             RS 457
                         </span>
                     </div>
 
-                    <div class="space-y-4 sm:space-y-5">
+                    <div class="space-y-4 sm:space-y-5 depth-layer-1">
                         <div>
                             <div class="flex justify-between text-xs font-racing italic font-bold uppercase mb-1.5">
                                 <span class="text-zinc-300">Agilité & Mise sur l'angle</span>
                                 <span class="text-aprilia-red">96%</span>
                             </div>
-                            <div class="w-full h-2 rounded-full bg-black/70 overflow-hidden">
-                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-red to-rose-500 rounded-full shadow-[0_0_10px_#E10600]" data-width="96%"></div>
+                            <div class="w-full h-2.5 rounded-full recessed-track p-0.5 overflow-hidden">
+                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-crimson via-aprilia-red to-rose-400 rounded-full shadow-[0_0_12px_#E10600,inset_0_1px_0_rgba(255,255,255,0.4)]" data-width="96%"></div>
                             </div>
                         </div>
 
@@ -800,8 +917,8 @@
                                 <span class="text-zinc-300">Allonge Bicylindre 270°</span>
                                 <span class="text-aprilia-red">92%</span>
                             </div>
-                            <div class="w-full h-2 rounded-full bg-black/70 overflow-hidden">
-                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-red to-rose-500 rounded-full shadow-[0_0_10px_#E10600]" data-width="92%"></div>
+                            <div class="w-full h-2.5 rounded-full recessed-track p-0.5 overflow-hidden">
+                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-crimson via-aprilia-red to-rose-400 rounded-full shadow-[0_0_12px_#E10600,inset_0_1px_0_rgba(255,255,255,0.4)]" data-width="92%"></div>
                             </div>
                         </div>
 
@@ -810,8 +927,8 @@
                                 <span class="text-zinc-300">Mordant Freinage ByBre 320mm</span>
                                 <span class="text-aprilia-red">90%</span>
                             </div>
-                            <div class="w-full h-2 rounded-full bg-black/70 overflow-hidden">
-                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-red to-rose-500 rounded-full shadow-[0_0_10px_#E10600]" data-width="90%"></div>
+                            <div class="w-full h-2.5 rounded-full recessed-track p-0.5 overflow-hidden">
+                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-crimson via-aprilia-red to-rose-400 rounded-full shadow-[0_0_12px_#E10600,inset_0_1px_0_rgba(255,255,255,0.4)]" data-width="90%"></div>
                             </div>
                         </div>
 
@@ -820,13 +937,13 @@
                                 <span class="text-zinc-300">Précision Quickshifter AQS</span>
                                 <span class="text-aprilia-red">95%</span>
                             </div>
-                            <div class="w-full h-2 rounded-full bg-black/70 overflow-hidden">
-                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-red to-rose-500 rounded-full shadow-[0_0_10px_#E10600]" data-width="95%"></div>
+                            <div class="w-full h-2.5 rounded-full recessed-track p-0.5 overflow-hidden">
+                                <div class="feeling-bar h-full bg-gradient-to-r from-aprilia-crimson via-aprilia-red to-rose-400 rounded-full shadow-[0_0_12px_#E10600,inset_0_1px_0_rgba(255,255,255,0.4)]" data-width="95%"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 sm:mt-7 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                    <div class="mt-6 sm:mt-7 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400 depth-layer-1">
                         <span>Config : <strong class="text-white">GP Replica Stock</strong></span>
                         <a href="https://instagram.com/paulvictor.ig" target="_blank" rel="noopener noreferrer" class="font-racing italic font-bold text-aprilia-red hover:underline py-1">
                             Suivre sur IG →
@@ -849,7 +966,7 @@
             </div>
 
             <a href="https://instagram.com/paulvictor.ig" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-xl bg-aprilia-charcoal hover:bg-aprilia-red text-white font-racing italic font-bold text-xs uppercase tracking-widest border border-white/10 transition-all shadow-[0_0_20px_rgba(225,6,0,0.15)] hover:shadow-[0_0_25px_rgba(225,6,0,0.5)]">
+               class="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-xl bg-aprilia-charcoal hover:bg-aprilia-red text-white font-racing italic font-bold text-xs uppercase tracking-widest border border-white/10 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_25px_rgba(0,0,0,0.8)] hover:shadow-[0_0_25px_rgba(225,6,0,0.5)]">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
@@ -858,7 +975,7 @@
         </div>
     </footer>
 
-    <!-- ==================== SCRIPT INTERACTIF, JEUX DE LUMIÈRES & CINÉMATIQUE ==================== -->
+    <!-- ==================== SCRIPT INTERACTIF, PROFONDEUR 3D & CINÉMATIQUE ==================== -->
     <script>
         // Données techniques par catégorie
         const specsData = {
@@ -882,7 +999,7 @@
             ]
         };
 
-        // Fonction de changement d'onglet de fiche technique avec apparition animée
+        // Fonction de changement d'onglet de fiche technique avec relief carbone
         function switchSpecTab(tabKey) {
             try {
                 const grid = document.getElementById('specs-grid');
@@ -891,23 +1008,25 @@
                 if (grid) {
                     grid.innerHTML = items.map(function (item, index) {
                         return (
-                            '<div class="spotlight-card p-4 sm:p-6 rounded-2xl bg-aprilia-charcoal editorial-border hover:border-aprilia-red/50 transition-all opacity-0 animate-fade-up" style="animation-delay: ' + (index * 60) + 'ms;">' +
-                                '<p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-aprilia-red mb-1">' + item.label + '</p>' +
-                                '<p class="font-racing italic font-bold text-lg sm:text-2xl text-white uppercase">' + item.value + '</p>' +
-                                '<p class="text-xs text-zinc-400 mt-1.5 sm:mt-2 leading-relaxed">' + item.detail + '</p>' +
+                            '<div class="tilt-3d-card spotlight-card sport-depth-card carbon-weave p-4 sm:p-6 rounded-2xl transition-all opacity-0 animate-fade-up" style="animation-delay: ' + (index * 60) + 'ms;">' +
+                                '<div class="depth-layer-1">' +
+                                    '<p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-aprilia-red mb-1">' + item.label + '</p>' +
+                                    '<p class="font-racing italic font-bold text-lg sm:text-2xl text-white uppercase">' + item.value + '</p>' +
+                                    '<p class="text-xs text-zinc-400 mt-1.5 sm:mt-2 leading-relaxed">' + item.detail + '</p>' +
+                                '</div>' +
                             '</div>'
                         );
                     }).join('');
                 }
 
                 document.querySelectorAll('.spec-tab-btn').forEach(function (btn) {
-                    btn.classList.remove('bg-aprilia-red', 'text-white', 'shadow-[0_0_20px_rgba(225,6,0,0.45)]');
+                    btn.classList.remove('bg-aprilia-red', 'text-white', 'shadow-[0_4px_18px_rgba(225,6,0,0.5)]');
                     btn.classList.add('text-zinc-400');
                 });
 
                 const activeBtn = document.getElementById('tab-' + tabKey);
                 if (activeBtn) {
-                    activeBtn.classList.add('bg-aprilia-red', 'text-white', 'shadow-[0_0_20px_rgba(225,6,0,0.45)]');
+                    activeBtn.classList.add('bg-aprilia-red', 'text-white', 'shadow-[0_4px_18px_rgba(225,6,0,0.5)]');
                     activeBtn.classList.remove('text-zinc-400');
                 }
             } catch (err) {
@@ -931,26 +1050,53 @@
                     }, 550);
                 }
 
-                // ==================== JEUX DE LUMIÈRES INTERACTIFS (DESKTOP) ====================
+                // ==================== JEUX DE LUMIÈRES & TILT 3D SPORTBIKE ====================
                 const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
                 const cursorAura = document.getElementById('cursor-light-aura');
+                let pointerOffsetX = 0;
+                let pointerOffsetY = 0;
 
                 if (isFinePointer) {
                     document.addEventListener('pointermove', function (e) {
+                        // Normalisation [-1, 1] pour la parallaxe HUD du cockpit
+                        pointerOffsetX = (e.clientX / window.innerWidth - 0.5) * 2;
+                        pointerOffsetY = (e.clientY / window.innerHeight - 0.5) * 2;
+
                         if (cursorAura) {
                             cursorAura.style.opacity = '1';
                             cursorAura.style.transform = 'translate3d(' + e.clientX + 'px, ' + e.clientY + 'px, 0) translate(-50%, -50%)';
                         }
 
+                        // Spotlight + Inclinaison 3D sur les cartes sportbike
                         const card = e.target.closest('.spotlight-card');
                         if (card) {
                             const rect = card.getBoundingClientRect();
-                            card.style.setProperty('--spot-x', (e.clientX - rect.left) + 'px');
-                            card.style.setProperty('--spot-y', (e.clientY - rect.top) + 'px');
+                            const relX = e.clientX - rect.left;
+                            const relY = e.clientY - rect.top;
+                            card.style.setProperty('--spot-x', relX + 'px');
+                            card.style.setProperty('--spot-y', relY + 'px');
+
+                            if (card.classList.contains('tilt-3d-card')) {
+                                const normX = (relX / rect.width - 0.5) * 2;
+                                const normY = (relY / rect.height - 0.5) * 2;
+                                const rotY = (normX * 4.2).toFixed(2);
+                                const rotX = (-normY * 4.2).toFixed(2);
+                                card.style.transform = 'perspective(1000px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-4px)';
+                            }
                         }
                     }, { passive: true });
 
+                    // Réinitialisation propre de l'inclinaison 3D lorsqu'on quitte une carte
+                    document.addEventListener('pointerout', function (e) {
+                        const card = e.target.closest('.tilt-3d-card');
+                        if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+                            card.style.transform = '';
+                        }
+                    });
+
                     document.addEventListener('pointerleave', function () {
+                        pointerOffsetX = 0;
+                        pointerOffsetY = 0;
                         if (cursorAura) cursorAura.style.opacity = '0';
                     });
                 }
@@ -1053,13 +1199,16 @@
                     });
                 }
 
-                // ==================== MOTEUR D'ANIMATION TFT, LUMIÈRES & CINÉMATIQUE ====================
+                // ==================== MOTEUR D'ANIMATION TFT, PROFONDEUR & CINÉMATIQUE ====================
                 const els = {
                     globalProgress: document.getElementById('global-scroll-progress'),
                     heroStage: document.getElementById('hero-tft-stage'),
                     tftUnit: document.getElementById('aprilia-tft-unit'),
                     tftBezelGlow: document.getElementById('tft-bezel-glow'),
                     tftGlareLayer: document.getElementById('tft-glare-layer'),
+                    tftHudTop: document.getElementById('tft-hud-top'),
+                    tftHudBottom: document.getElementById('tft-hud-bottom'),
+                    tftReticle: document.getElementById('tft-reticle'),
                     heroImg: document.getElementById('hero-gp-replica-img'),
                     heroWatermark: document.getElementById('hero-watermark'),
                     tftZoomReadout: document.getElementById('tft-zoom-readout'),
@@ -1070,6 +1219,7 @@
                     rpmBars: document.querySelectorAll('.rpm-bar'),
                     replayBtn: document.getElementById('replay-tft-zoom-btn'),
                     showcase: document.getElementById('showcase'),
+                    cinemaBgText: document.getElementById('cinema-bg-text'),
                     scrollBikeImg: document.getElementById('scroll-bike-image'),
                     showcaseGlow: document.getElementById('showcase-glow'),
                     showcasePurpleGlow: document.getElementById('showcase-purple-glow'),
@@ -1125,7 +1275,6 @@
                 }
 
                 function updateShiftLightsAndRpm(rpm, now) {
-                    // Normalisation entre 5 500 et 10 800 tr/min
                     const ratio = clamp01((rpm - 5500) / 5300);
                     const litLeds = Math.ceil(ratio * els.shiftLeds.length);
                     const isRedline = rpm > 10000;
@@ -1159,10 +1308,10 @@
                     }
                     updateScrollSpy();
 
-                    // 1. Dézoom & inclinaison 3D Hero dans l'écran TFT Aprilia
+                    // 1. Dézoom & Profondeur Multi-Plans dans l'écran TFT Aprilia
                     const introElapsed = clamp01((now - introStartTime) / introDuration);
                     const easeOutCubic = 1 - Math.pow(1 - introElapsed, 3);
-                    const introScale = 1.92 - easeOutCubic * 0.68; // 1.92 -> 1.24
+                    const introScale = 1.92 - easeOutCubic * 0.68;
 
                     let targetHeroProgress = 0;
                     if (els.heroStage) {
@@ -1176,23 +1325,40 @@
                     const panY = (1 - easeOutCubic) * -3 + currentHeroProgress * 2;
 
                     if (els.heroImg) {
-                        els.heroImg.style.transform = 'translate3d(0, ' + panY.toFixed(2) + '%, 0) scale(' + finalPhotoScale.toFixed(4) + ')';
+                        const imgShiftX = isFinePointer ? (-pointerOffsetX * 8).toFixed(1) : '0';
+                        els.heroImg.style.transform = 'translate3d(' + imgShiftX + 'px, ' + panY.toFixed(2) + '%, 0) scale(' + finalPhotoScale.toFixed(4) + ')';
                     }
+
+                    // Inclinaison 3D du boîtier TFT + Parallaxe des couches HUD flottantes
                     if (els.tftUnit && !isMobile) {
-                        const tiltX = (currentHeroProgress * 5.5).toFixed(2);
-                        els.tftUnit.style.transform = 'rotateX(' + tiltX + 'deg)';
+                        const tiltX = (currentHeroProgress * 6 - pointerOffsetY * 2.5).toFixed(2);
+                        const tiltY = (pointerOffsetX * 3.2).toFixed(2);
+                        els.tftUnit.style.transform = 'rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
                     } else if (els.tftUnit) {
                         els.tftUnit.style.transform = '';
                     }
+
+                    if (isFinePointer) {
+                        if (els.tftHudTop) {
+                            els.tftHudTop.style.transform = 'translate3d(' + (pointerOffsetX * 6).toFixed(1) + 'px, ' + (pointerOffsetY * 4).toFixed(1) + 'px, 0)';
+                        }
+                        if (els.tftHudBottom) {
+                            els.tftHudBottom.style.transform = 'translate3d(' + (pointerOffsetX * 9).toFixed(1) + 'px, ' + (pointerOffsetY * 5).toFixed(1) + 'px, 0)';
+                        }
+                        if (els.tftReticle) {
+                            els.tftReticle.style.transform = 'translate3d(' + (pointerOffsetX * 14).toFixed(1) + 'px, ' + (pointerOffsetY * 10).toFixed(1) + 'px, 0)';
+                        }
+                    }
+
                     if (els.tftGlareLayer) {
-                        const glareX = (-25 + currentHeroProgress * 50).toFixed(1);
+                        const glareX = (-25 + currentHeroProgress * 50 + pointerOffsetX * 12).toFixed(1);
                         els.tftGlareLayer.style.transform = 'translate3d(' + glareX + '%, 0, 0)';
                     }
                     if (els.tftZoomReadout) {
                         els.tftZoomReadout.textContent = Math.round(finalPhotoScale * 100) + '%';
                     }
                     if (els.heroWatermark) {
-                        els.heroWatermark.style.transform = 'translate3d(0, calc(-50% + ' + (currentHeroProgress * 45).toFixed(1) + 'px), 0)';
+                        els.heroWatermark.style.transform = 'translate3d(0, calc(-50% + ' + (currentHeroProgress * 55).toFixed(1) + 'px), 0)';
                     }
 
                     // Télémétrie TFT dynamique + Shift-Lights
@@ -1209,7 +1375,7 @@
                     }
                     updateShiftLightsAndRpm(heroRpm, now);
 
-                    // 2. Déploiement Cinématique au Scroll (#showcase)
+                    // 2. Déploiement Cinématique Multi-Plans au Scroll (#showcase)
                     if (els.showcase) {
                         const sRect = els.showcase.getBoundingClientRect();
                         const sScrollable = Math.max(1, sRect.height - (window.innerHeight - headerHeight));
@@ -1220,6 +1386,10 @@
                         const cScale = 1.14 + p * 0.18;
                         const cRotate = -1.6 + p * 2.8;
                         const cTranslateX = (0.5 - p) * 2.5;
+
+                        if (els.cinemaBgText) {
+                            els.cinemaBgText.style.transform = 'translate3d(' + ((p - 0.5) * -90).toFixed(1) + 'px, -50%, 0)';
+                        }
 
                         if (els.scrollBikeImg) {
                             els.scrollBikeImg.style.transform =
@@ -1272,6 +1442,7 @@
                                 const isActive = (idx + 1) === activeStep;
                                 btn.classList.toggle('bg-aprilia-red', isActive);
                                 btn.classList.toggle('text-white', isActive);
+                                btn.classList.toggle('shadow-[0_4px_12px_rgba(225,6,0,0.5)]', isActive);
                                 btn.classList.toggle('bg-white/10', !isActive);
                                 btn.classList.toggle('text-zinc-400', !isActive);
                             });
